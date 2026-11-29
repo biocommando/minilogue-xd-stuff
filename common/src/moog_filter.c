@@ -2,8 +2,12 @@
 
 inline static float fast_tanh(float x)
 {
+    #ifdef MOOG_FILTER_HARD_CLIP_SAT
+    return x > 1 ? 1 : (x < -1 ? -1 : x);
+    #else
     const float x2 = x * x;
     return x * (27.0 + x2) / (27.0 + 9.0 * x2);
+    #endif
 }
 
 /**
