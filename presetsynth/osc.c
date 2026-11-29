@@ -1,0 +1,150 @@
+#include "synth.h"
+#include "mappresets.h"
+#include "userosc.h"
+#include "float_math.h"
+#include "manifest_params.h"
+#include "synth_random.h"
+#include "stuff_util.h"
+
+static SynthVoice synth;
+static int preset_idx0 = -1, preset_idx;
+static uint16_t prev_pitch;
+static int do_trigger;
+static float extra_filter_mod, extra_noise, gain, fm;
+#define NO_ATTACK 1
+#define ALWAYS_SUSTAIN 2
+static uint8_t amp_eg_mode, alt_waves;
+
+void OSC_INIT(uint32_t platform, uint32_t api)
+{
+    (void) platform;
+    (void) api;
+    init_SynthVoice(&synth);
+}
+
+static inline void update_inc(const user_osc_param_t *const params)
+{
+    if (prev_pitch == params->pitch)
+        return;
+    prev_pitch = params->pitch;
+    float inc = osc_w0f_for_note((params->pitch) >> 8, params->pitch & 0xFF);
+    synth.osc1_base_freq = inc * fastpow2f(synth.osc1_semitones / 12);
+    synth.osc2_base_freq = inc * fastpow2f(synth.osc2_semitones / 12);
+    BasicOscillator_setFrequency(&synth.osc1, synth.osc1_base_freq);
+    BasicOscillator_setFrequency(&synth.osc2, synth.osc2_base_freq);
+}
+
+void OSC_CYCLE(const user_osc_param_t *const params, int32_t *yn, const uint32_t frames)
+{
+    static float out;
+    static uint32_t sr_conv_count;
+    if (preset_idx != preset_idx0)
+    {    
+        SynthParams sp;
+        get_preset(&sp, preset_idx);
+        if (amp_eg_mode & NO_ATTACK)
+            sp.amp_attack = 0;
+        if (amp_eg_mode & ALWAYS_SUSTAIN)
+            sp.amp_sustain = 1;
+        if (alt_waves)
+        {
+            uint8_t osc_type = alt_waves - 1;
+            if (osc_type >= (uint8_t)OSC_WT)
+            {
+                uint8_t wt_slot = osc_type - (uint8_t)OSC_WT;
+                if (wt_slot == 4) wt_slot = 5; // skip hihat
+                osc_type = (uint8_t)OSC_WT;
+                sp.wt1_slot = wt_slot;
+                sp.wt2_slot = wt_slot;
+            }
+            sp.osc1_type = osc_type;
+            sp.osc2_type = osc_type;
+        }
+        if (fm > 0)
+        {
+            sp.osc2_to_osc1_fm = 1;
+            float delta = 0.499999f;
+            if (sp.osc1_semitones < 0)
+                delta *= -1;
+            sp.osc1_semitones = (int)(sp.osc1_semitones + delta);
+            sp.osc2_mix = fm;
+        }
+        SynthVoice_set_params(&synth, &sp);
+        preset_idx0 = preset_idx;
+    }
+    if (do_trigger)
+    {
+        do_trigger = 0;
+        prev_pitch = 0;
+        SynthVoice_trigger(&synth);
+    }
+    update_inc(params);
+
+    const float shape_lfo = q31_to_f32(params->shape_lfo);
+    const float flt_mod = shape_lfo + extra_filter_mod;
+
+    OSC_LOOP(y, yn, frames)
+    {
+        sr_conv_count += 36000;
+        if (sr_conv_count >= k_samplerate)
+        {
+            sr_conv_count -= k_samplerate;
+            out = SynthVoice_process(&synth, flt_mod);
+            out += synth_random_noise() * extra_noise;
+            out *= gain;
+        }
+        *(y++) = safe_f32_to_q31(out);
+    }
+}
+
+void OSC_NOTEON(const user_osc_param_t *const params)
+{
+    (void) params;
+    do_trigger = 1;
+}
+
+void OSC_NOTEOFF(const user_osc_param_t *const params)
+{
+    (void) params;
+    SynthVoice_release(&synth);
+}
+
+
+void OSC_PARAM(uint16_t index, uint16_t value)
+{
+    static uint8_t bank_offset, preset;
+    switch (index)
+    {
+        case USER_PARAM__Preset__idx:
+            preset = value;
+            preset_idx = bank_offset + preset;
+            break;
+        case USER_PARAM__Bank__idx:
+            bank_offset = value * N_PRESETS / 2;
+            preset_idx = bank_offset + preset;
+            break;
+        case USER_PARAM__Gain__idx:
+            gain = 1 + 9 * value / 100.0f;
+            break;
+        case USER_PARAM__Amp_EG_Mode__idx:
+            amp_eg_mode = value;
+            preset_idx0 = -1;
+            break;
+        case USER_PARAM__Waveform__idx:
+            alt_waves = value;
+            preset_idx0 = -1;
+            break;
+        case USER_PARAM__FM__idx:
+            fm = value / 100.0f;
+            preset_idx0 = -1;
+            break;
+        case k_user_osc_param_shape:
+            extra_filter_mod = param_val_to_f32(value);
+            break;
+        case k_user_osc_param_shiftshape:
+            extra_noise = param_val_to_f32(value);
+            break;
+        default:
+            break;
+    }
+}
