@@ -15,3 +15,10 @@ static inline int32_t safe_f32_to_q31(float f) {
 
 #define osc_w0f_from_params(params) \
     osc_w0f_for_note(((params)->pitch) >> 8, (params)->pitch & 0xFF)
+
+static inline void clear_buf(void *buf, uint32_t size)
+{
+    uint8_t *b = (uint8_t*)buf;
+    while (size--)
+        *(b++) = 0;
+}
