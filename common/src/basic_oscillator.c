@@ -1,38 +1,22 @@
 #include "basic_oscillator.h"
 #include "synth_random.h"
+#include "osc_api.h"
 #include <stdlib.h>
 #include <stdio.h>
 #include <math.h>
-#include <string.h>
-
-#ifndef BASIC_OSCILLATOR_SINE_TABLE_SIZE
-#define BASIC_OSCILLATOR_SINE_TABLE_SIZE 256
-#endif
-
-static float sine_table[BASIC_OSCILLATOR_SINE_TABLE_SIZE];
-
-static inline void init_sine_table()
-{
-    static int sine_table_initialized = 0;
-    if (!sine_table_initialized)
-    {
-        sine_table_initialized = 1;
-        for (int i = 0; i < BASIC_OSCILLATOR_SINE_TABLE_SIZE; i++)
-            sine_table[i] = sin(6.283185307179586476925286766559 / BASIC_OSCILLATOR_SINE_TABLE_SIZE * i);
-    }
-}
+#include "stuff_util.h"
 
 static inline void set_default_wt(BasicOscillator *bo)
 {
-    BasicOscillator_setWavetable(bo, sine_table, 1);
+    static WtSample _dummy;
+    BasicOscillator_setWavetable(bo, &_dummy, 1);
     BasicOscillator_setWaveTableParams(bo, 0, 1);
 }
 
 void init_BasicOscillator(BasicOscillator *bo, int sampleRate)
 {
-    memset(bo, 0, sizeof(BasicOscillator));
+    clear_buf(bo, sizeof(BasicOscillator));
     BasicOscillator_setSamplerate(bo, sampleRate);
-    init_sine_table();
     set_default_wt(bo);
 }
 
@@ -44,7 +28,7 @@ void BasicOscillator_setWaveTableParams(BasicOscillator *bo, float pos, float wi
         bo->wtPos = 0;
 }
 
-void BasicOscillator_setWavetable(BasicOscillator *this, const float *wt, int size)
+void BasicOscillator_setWavetable(BasicOscillator *this, const WtSample *wt, int size)
 {
     this->wt = wt;
     this->wt_size = size;
@@ -64,7 +48,7 @@ void BasicOscillator_randomizePhase(BasicOscillator *bo, float rndAmount)
 
 inline static float sin1(float phase)
 {
-    return sine_table[(int) (phase * BASIC_OSCILLATOR_SINE_TABLE_SIZE)];
+    return osc_sinf(phase);
 }
 
 inline static float tri1(float phase)
@@ -85,15 +69,23 @@ inline static float sqr1(float phase)
     return phase < 0.5 ? 1.0f : -1.0f;
 }
 
+#ifdef BASIC_OSCILLATOR_8BIT_WT
+#define GET_WT_SAMPLE(idx) (bo->wt[idx] * 0.0078740157f)
+#else
+#define GET_WT_SAMPLE(idx) bo->wt[idx]
+#endif
+
 inline static float wt1(BasicOscillator *bo, float phase)
 {
+    if (bo->wt_oneshot == 2)
+        return 0;
     const float idx = bo->wtPos + bo->wtWindow * phase;
-    const float value0 = bo->wt[(int)idx];
+    const float value0 = GET_WT_SAMPLE((int)idx);
 #ifdef BASIC_OSCILLATOR_INTERPOLATED_WT
     int idx1 = idx + 1;
     if (idx1 >= bo->wtPos + bo->wtWindow)
         idx1 = bo->wtPos;
-    const float value1 = bo->wt[idx1];
+    const float value1 = GET_WT_SAMPLE(idx1);
     const float value = value0 + (value1 - value0) * (idx - (int)idx);
 #else
     const float value = value0;
@@ -116,10 +108,9 @@ void BasicOscillator_calculateNext(BasicOscillator *bo)
     {
         if (bo->wt_oneshot)
         {
-            bo->wt_oneshot = 0;
-            set_default_wt(bo);
+            bo->wt_oneshot = 2;
         }
-        bo->phase = bo->phase - 1.0f;
+        bo->phase = bo->phase - (int)bo->phase;
     }
 }
 
