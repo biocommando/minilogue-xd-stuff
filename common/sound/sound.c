@@ -1,5 +1,4 @@
 #include "../wav_handler/wav_handler.h"
-#include "../src/basic_oscillator.h"
 #include "../src/synth_random.h"
 
 #include "synth_api.h"
@@ -180,9 +179,7 @@ static void render_sound(Params *p)
     create_wav_file(&wav, length_sec, 1, 16, k_samplerate);
     init_oscillator_module(p);
 
-    BasicOscillator lfo;
-    init_BasicOscillator(&lfo, k_samplerate);
-    BasicOscillator_setFrequency(&lfo, 4.0 / k_samplerate);
+    float lfo = 0, lfo_inc = 4.0 / k_samplerate;
 
     int current_pitch = 0;
     int sample_i = 0;
@@ -191,7 +188,11 @@ static void render_sound(Params *p)
     int32_t q31_buf[64];
     while (sample_i < wav.num_frames)
     {
-        float lfo_v = BasicOscillator_getValue(&lfo, OSC_TRIANGLE);
+        float lfo_v;
+        if (lfo < 0.5)
+            lfo_v = 4 * lfo - 1;
+        else
+            lfo_v = -4 * lfo + 3;
 
         user_osc_param_t params;
 
@@ -215,7 +216,8 @@ static void render_sound(Params *p)
                 }
                 evt_i++;
             }
-            BasicOscillator_calculateNext(&lfo);
+            lfo += lfo_inc;
+            lfo -= (int)lfo;
             float f = q31_to_f32(q31_buf[i]) * p->vol;
             wav_set_normalized(&wav, sample_i, &f);
             sample_i++;
