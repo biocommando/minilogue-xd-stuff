@@ -14,12 +14,11 @@ void init_SynthVoice(SynthVoice *sv)
     sv->osc1_mix = 1;
     sv->osc2_mix = 1;
     sv->fm_on = 0;
-    #define SAMPLERATE 36000
-    sv->sample_rate = SAMPLERATE;
-    init_MicrotrackerMoog(&sv->filter, SAMPLERATE);
-    init_BasicOscillator(&sv->osc1, SAMPLERATE);
-    init_BasicOscillator(&sv->osc2, SAMPLERATE);
-    #undef SAMPLERATE
+
+    sv->sample_rate = SYNTH_SAMPLERATE;
+    init_MicrotrackerMoog(&sv->filter, SYNTH_SAMPLERATE);
+    init_BasicOscillator(&sv->osc1, SYNTH_SAMPLERATE);
+    init_BasicOscillator(&sv->osc2, SYNTH_SAMPLERATE);
 
     size_t wts_size;
     const int8_t *wts_data = get_wt_slot(0, &wts_size);
@@ -36,25 +35,17 @@ float SynthVoice_process(SynthVoice *sv, float flt_mod)
 {
     float v = 0;
 
+    BasicOscillator_calculateNext(&sv->osc1);
+    BasicOscillator_calculateNext(&sv->osc2);
+    const float o2_value = BasicOscillator_getValue(&sv->osc2, (enum OscType)sv->osc2_type) * sv->osc2_mix;
     if (sv->fm_on)
     {
-        BasicOscillator_calculateNext(&sv->osc1);
-        BasicOscillator_calculateNext(&sv->osc2);
-        const float o2_value = BasicOscillator_getValue(&sv->osc2, (enum OscType)sv->osc2_type) * sv->osc2_mix;
         v = BasicOscillator_getValueFm(&sv->osc1, (enum OscType)sv->osc1_type, o2_value) * sv->osc1_mix;
     }
     else
     {
-        if (sv->osc1_mix > 0)
-        {
-            BasicOscillator_calculateNext(&sv->osc1);
-            v += BasicOscillator_getValue(&sv->osc1, (enum OscType)sv->osc1_type) * sv->osc1_mix;
-        }
-        if (sv->osc2_mix > 0)
-        {
-            BasicOscillator_calculateNext(&sv->osc2);
-            v += BasicOscillator_getValue(&sv->osc2, (enum OscType)sv->osc2_type) * sv->osc2_mix;
-        }
+        v = BasicOscillator_getValue(&sv->osc1, (enum OscType)sv->osc1_type) * sv->osc1_mix;
+        v += o2_value;
     }
     AdsrEnvelope_calculateNext(&sv->filter_envelope);
     float e = AdsrEnvelope_getEnvelope(&sv->filter_envelope);
@@ -69,16 +60,10 @@ float SynthVoice_process(SynthVoice *sv, float flt_mod)
         MicrotrackerMoog_setModulation(&sv->filter, e * sv->filter_mod_amount + flt_mod);
     }
 
-    if (sv->noise_amount > 0)
-    {
-        v += sv->noise_amount * (1 - synth_randomf());
-    }
+    v += sv->noise_amount * (1 - synth_randomf());
 
-    if (sv->distortion > 0)
-    {
-        v = v * (1 + sv->distortion);
-        v = v > 1 ? 1 : (v < -1 ? -1 : v);
-    }
+    v = v * (1 + sv->distortion);
+    v = v > 1 ? 1 : (v < -1 ? -1 : v);
 
     v = MicrotrackerMoog_calculate(&sv->filter, v);
 

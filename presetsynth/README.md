@@ -24,7 +24,7 @@ the signal path.
 
 The synth is ported from http://github.com/biocommando/destination-underworld with the following
 modifications:
-- Engine runs at 36 kHz sampling rate
+- Engine runs at 43.2 kHz sampling rate
 - Moog filter has hard clipping saturation
 - Wavetables are saved in 8-bit instead of 16-bit format
 

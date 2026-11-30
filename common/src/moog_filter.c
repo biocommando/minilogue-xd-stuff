@@ -1,6 +1,6 @@
 #include "moog_filter.h"
 
-inline static float fast_tanh(float x)
+inline static __attribute__((optimize("Os", "fast-math"), always_inline)) float fast_tanh(float x)
 {
     #ifdef MOOG_FILTER_HARD_CLIP_SAT
     return x > 1 ? 1 : (x < -1 ? -1 : x);
@@ -36,7 +36,7 @@ static inline void setSampleRateCutoffRatio(MicrotrackerMoog *mm)
     mm->sampleRateCoRatio = taylor_sqrt_0_to_1(sr_ratio);
 }
 
-static inline void calculateCutoff(MicrotrackerMoog *mm)
+static inline __attribute__((optimize("Os", "fast-math"), always_inline)) void calculateCutoff(MicrotrackerMoog *mm)
 {
     mm->coCalc = mm->cutoff + mm->cutmod;
     mm->coCalc = mm->coCalc * mm->sampleRateCoRatio;   // 6.28318530717 * 1000 / sampleRate;

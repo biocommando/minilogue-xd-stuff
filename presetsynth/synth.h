@@ -4,6 +4,8 @@
 #include "adsr_envelope.h"
 #include "basic_oscillator.h"
 
+#define SYNTH_SAMPLERATE 43200
+
 /*
  * A substractive synthesizer with roughly the following kind of architecture.
  * Signal sources and destinations marked by `*NUMBER`.

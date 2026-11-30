@@ -6,6 +6,7 @@
 #include "synth_random.h"
 #include "stuff_util.h"
 
+static const float synth_sr_ratio = k_samplerate / (float)SYNTH_SAMPLERATE;
 static SynthVoice synth;
 static int preset_idx0 = -1, preset_idx;
 static uint16_t prev_pitch;
@@ -28,6 +29,7 @@ static inline void update_inc(const user_osc_param_t *const params)
         return;
     prev_pitch = params->pitch;
     float inc = osc_w0f_for_note((params->pitch) >> 8, params->pitch & 0xFF);
+    inc *= synth_sr_ratio;
     synth.osc1_base_freq = inc * fastpow2f(synth.osc1_semitones / 12);
     synth.osc2_base_freq = inc * fastpow2f(synth.osc2_semitones / 12);
     BasicOscillator_setFrequency(&synth.osc1, synth.osc1_base_freq);
@@ -85,7 +87,7 @@ void OSC_CYCLE(const user_osc_param_t *const params, int32_t *yn, const uint32_t
 
     OSC_LOOP(y, yn, frames)
     {
-        sr_conv_count += 36000;
+        sr_conv_count += SYNTH_SAMPLERATE;
         if (sr_conv_count >= k_samplerate)
         {
             sr_conv_count -= k_samplerate;
