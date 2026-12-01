@@ -1,11 +1,7 @@
 #include "synth.h"
-#include "basic_oscillator.h"
-#include "moog_filter.h"
-#include "adsr_envelope.h"
 #include "synth_random.h"
 #include "wt_slots.h"
 #include <stdlib.h>
-#include <string.h>
 
 void init_SynthVoice(SynthVoice *sv)
 {
@@ -31,9 +27,10 @@ void init_SynthVoice(SynthVoice *sv)
     init_AdsrEnvelope(&sv->filter_envelope);
 }
 
+
 float SynthVoice_process(SynthVoice *sv, float flt_mod)
 {
-    float v = 0;
+    float v;
 
     BasicOscillator_calculateNext(&sv->osc1);
     BasicOscillator_calculateNext(&sv->osc2);
@@ -60,9 +57,9 @@ float SynthVoice_process(SynthVoice *sv, float flt_mod)
         MicrotrackerMoog_setModulation(&sv->filter, e * sv->filter_mod_amount + flt_mod);
     }
 
-    v += sv->noise_amount * (1 - synth_randomf());
+    v += sv->noise_amount * synth_random_noise();
 
-    v = v * (1 + sv->distortion);
+    v = v * sv->distortion;
     v = v > 1 ? 1 : (v < -1 ? -1 : v);
 
     v = MicrotrackerMoog_calculate(&sv->filter, v);
@@ -107,7 +104,7 @@ void SynthVoice_set_params(SynthVoice *sv, const SynthParams *params)
     MicrotrackerMoog_setResonance(&sv->filter, params->filter_resonance);
     sv->filter_mod_amount = params->filter_mod_amount;
 
-    sv->distortion = params->distortion * 100;
+    sv->distortion = 1 + params->distortion * 100;
     sv->env_to_pitch = params->env_to_pitch != 0;
     sv->noise_amount = params->noise_amount;
 
