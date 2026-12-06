@@ -40,6 +40,12 @@ modifications:
 #### User parameters
 - 1: Preset number
 - 2: Bank number
+	- 1 = Bank 1
+	- 2 = Bank 2
+	- 3 = Random mode: on each note on, picks a random preset from bank 1
+	  starting from selected preset number and ranging to preset number + 3.
+	- 4 = Random mode: on each note on, picks a random preset from bank 2
+	  starting from selected preset number and ranging to preset number + 3.
 - 3: Gain: applied on top of the default output gain
 - 4: Amp EG Mode:
 	- 1 = No amp envelope modification

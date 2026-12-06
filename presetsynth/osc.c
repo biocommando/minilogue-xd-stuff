@@ -8,7 +8,7 @@
 
 static const float synth_sr_ratio = k_samplerate / (float)SYNTH_SAMPLERATE;
 static SynthVoice synth;
-static int preset_idx0 = -1, preset_idx;
+static int preset_idx0 = -1, preset_idx, random_preset = -1;
 static uint16_t prev_pitch;
 static int do_trigger;
 static float extra_filter_mod, extra_noise, gain, fm;
@@ -101,8 +101,15 @@ void OSC_CYCLE(const user_osc_param_t *const params, int32_t *yn, const uint32_t
 
 void OSC_NOTEON(const user_osc_param_t *const params)
 {
-    (void) params;
+    static int rand_seeded;
+    if (!rand_seeded)
+    {
+        synth_random_reset(params->pitch * 2671);
+        rand_seeded = 1;
+    }
     do_trigger = 1;
+    if (random_preset >= 0)
+        preset_idx = (random_preset + (synth_random() & 0x3)) % N_PRESETS;
 }
 
 void OSC_NOTEOFF(const user_osc_param_t *const params)
@@ -119,11 +126,24 @@ void OSC_PARAM(uint16_t index, uint16_t value)
     {
         case USER_PARAM__Preset__idx:
             preset = value;
-            preset_idx = bank_offset + preset;
+            if (random_preset >= 0)
+                random_preset = bank_offset + preset;
+            else
+                preset_idx = bank_offset + preset;
             break;
         case USER_PARAM__Bank__idx:
-            bank_offset = value * N_PRESETS / 2;
-            preset_idx = bank_offset + preset;
+            if (value >= 2)
+            {
+                value -= 2;
+                bank_offset = value * N_PRESETS / 2;
+                random_preset = bank_offset + preset;
+            }
+            else
+            {
+                bank_offset = value * N_PRESETS / 2;
+                preset_idx = bank_offset + preset;
+                random_preset = -1;
+            }
             break;
         case USER_PARAM__Gain__idx:
             gain = 1 + 9 * value / 100.0f;
