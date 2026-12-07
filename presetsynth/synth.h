@@ -3,6 +3,7 @@
 #include "moog_filter.h"
 #include "adsr_envelope.h"
 #include "basic_oscillator.h"
+#include <stdint.h>
 
 #define SYNTH_SAMPLERATE 43200
 
@@ -33,13 +34,13 @@ ADSR envelope -> *3
 typedef struct
 {
     // Oscillator 1 type as OscType cast to int
-    int osc1_type;
+    uint8_t osc1_type;
     // Oscillator 1 tuning in semitones
     float osc1_semitones;
     // Oscillator 1 volume
     float osc1_mix;
     // Oscillator 2 type as OscType cast to int
-    int osc2_type;
+    uint8_t osc2_type;
     // Oscillator 2 tuning in semitones
     float osc2_semitones;
     // Oscillator 2 volume
@@ -53,12 +54,12 @@ typedef struct
     // Filter parameters (range 0-1)
     float filter_cutoff, filter_resonance;
     // 1 = randomize both osc1 and osc2 phase on voice trigger
-    int randomize_phase;
+    uint8_t randomize_phase;
     // Distortion gain multiplier: 1 = 101, 0 = 1
     float distortion;
     // Use filter envelope to control osc1 and osc2 pitch instead
     // of filter cutoff
-    int env_to_pitch;
+    uint8_t env_to_pitch;
     // Amplitude of white noise (range 0-1)
     float noise_amount;
     // Envelope to filter cutoff modulation amount (same parameter used for
@@ -66,16 +67,16 @@ typedef struct
     float filter_mod_amount;
     // Use oscillator 2 output to modulate oscillator 1 phase instead of
     // mixing the oscillator output to output signal
-    int osc2_to_osc1_fm;
+    uint8_t osc2_to_osc1_fm;
     // Should the BasicOscillator.wt_oneshot be set to 1?
-    int wt_oneshot;
+    uint8_t wt_oneshot;
     // Semitone offset. The complete tuning will be the sum of
     // oscX_semitones + note_offset. This parameter allows transponing the
     // instrument without modifying the note data (workflow optimization when
     // creating the midi files).
-    int note_offset;
-    int wt1_slot;
-    int wt2_slot;
+    int8_t note_offset;
+    uint8_t wt1_slot;
+    uint8_t wt2_slot;
 } SynthParams;
 
 /*#include <stdio.h>
@@ -136,21 +137,21 @@ typedef struct
     BasicOscillator osc2;
     float osc1_mix; // = 1;
     float osc2_mix; // = 1;
-    int osc1_type;  // = 0;
-    int osc2_type;  // = 0;
+    uint8_t osc1_type;  // = 0;
+    uint8_t osc2_type;  // = 0;
     float osc1_semitones;
     float osc2_semitones;
-    int fm_on;
+    uint8_t fm_on;
     AdsrEnvelope amp_envelope;
     AdsrEnvelope filter_envelope;
     float sample_rate;
     float distortion;
-    int env_to_pitch;
+    uint8_t env_to_pitch;
     float osc1_base_freq;
     float osc2_base_freq;
     float noise_amount;
     float filter_mod_amount;
-    int randomize_phase;
+    uint8_t randomize_phase;
 } SynthVoice;
 
 /*

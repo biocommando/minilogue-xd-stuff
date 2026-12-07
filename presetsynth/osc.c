@@ -6,14 +6,17 @@
 #include "synth_random.h"
 #include "stuff_util.h"
 
+#define N_PRESETS_PER_BANK (USER_PARAM__Preset__max + 1)
+#define N_PRESETS (N_PRESETS_PER_BANK * 2)
+
 static const float synth_sr_ratio = k_samplerate / (float)SYNTH_SAMPLERATE;
 static SynthVoice synth;
-static int preset_idx0 = -1, preset_idx, random_preset = -1;
+static int16_t preset_idx0 = -1, preset_idx, random_preset = -1;
 static uint16_t prev_pitch;
-static int do_trigger;
+static uint8_t do_trigger;
 static float extra_filter_mod, extra_noise, gain, fm;
-#define NO_ATTACK 1
-#define ALWAYS_SUSTAIN 2
+#define NO_ATTACK 2
+#define ALWAYS_SUSTAIN 1
 static uint8_t amp_eg_mode, alt_waves;
 
 void OSC_INIT(uint32_t platform, uint32_t api)
@@ -135,12 +138,12 @@ void OSC_PARAM(uint16_t index, uint16_t value)
             if (value >= 2)
             {
                 value -= 2;
-                bank_offset = value * N_PRESETS / 2;
+                bank_offset = value * N_PRESETS_PER_BANK;
                 random_preset = bank_offset + preset;
             }
             else
             {
-                bank_offset = value * N_PRESETS / 2;
+                bank_offset = value * N_PRESETS_PER_BANK;
                 preset_idx = bank_offset + preset;
                 random_preset = -1;
             }

@@ -4,18 +4,6 @@
 void get_preset(SynthParams *p, int idx)
 {
     memset(p, 0, sizeof(SynthParams));
-    /*
-     Categories:
-        bass 1-22
-        lead 23-46
-        keys 47-76
-        pad 77-87
-        perc 88-95
-        kick 96-105
-        snare 106-123
-        hihat 124-139
-        fx 140-142
-     */
     // 303 #1
     if (idx == 0)
     {
@@ -864,8 +852,265 @@ void get_preset(SynthParams *p, int idx)
         p->wt1_slot = 1;
         p->wt2_slot = 1;
     }
-    // Soft keys
+    // Square lead
     else if (idx == 46)
+    {
+        p->osc1_type = 3;
+        p->osc1_mix = 1;
+        p->osc2_type = 3;
+        p->osc2_semitones = -12;
+        p->osc2_mix = 0.5;
+        p->amp_decay = 0.2;
+        p->amp_sustain = 0.7;
+        p->amp_release = 0.1;
+        p->filter_decay = 0.2;
+        p->filter_sustain = 0.5;
+        p->filter_release = 0.1;
+        p->filter_cutoff = 0.52;
+        p->filter_resonance = 0.2;
+        p->filter_mod_amount = 0.25;
+        p->randomize_phase = 1;
+    }
+    // FM saw lead
+    else if (idx == 47)
+    {
+        p->osc1_type = 2;
+        p->osc1_mix = 1;
+        p->osc2_type = 2;
+        p->osc2_semitones = 12;
+        p->osc2_mix = 0.25;
+        p->amp_decay = 0.2;
+        p->amp_sustain = 0.7;
+        p->amp_release = 0.1;
+        p->filter_decay = 0.2;
+        p->filter_sustain = 0.5;
+        p->filter_release = 0.1;
+        p->filter_cutoff = 0.5;
+        p->filter_mod_amount = 0.3;
+        p->osc2_to_osc1_fm = 1;
+    }
+    // Twelfth lead
+    else if (idx == 48)
+    {
+        p->osc1_type = 3;
+        p->osc1_mix = 1;
+        p->osc2_type = 2;
+        p->osc2_semitones = 19;
+        p->osc2_mix = 0.35;
+        p->amp_decay = 0.3;
+        p->amp_sustain = 0.75;
+        p->amp_release = 0.1;
+        p->filter_decay = 0.25;
+        p->filter_sustain = 0.4;
+        p->filter_release = 0.1;
+        p->filter_cutoff = 0.4;
+        p->filter_resonance = 0.25;
+        p->filter_mod_amount = 0.3;
+        p->randomize_phase = 1;
+    }
+    // Flute
+    else if (idx == 49)
+    {
+        p->osc1_mix = 1;
+        p->osc2_type = 1;
+        p->osc2_semitones = 12;
+        p->osc2_mix = 0.15;
+        p->amp_attack = 0.05;
+        p->amp_decay = 0.2;
+        p->amp_sustain = 0.8;
+        p->amp_release = 0.1;
+        p->filter_attack = 0.05;
+        p->filter_decay = 0.2;
+        p->filter_sustain = 0.5;
+        p->filter_release = 0.1;
+        p->filter_cutoff = 0.35;
+        p->filter_mod_amount = 0.2;
+        p->randomize_phase = 1;
+        p->noise_amount = 0.08;
+    }
+    // Ocarina
+    else if (idx == 50)
+    {
+        p->osc1_mix = 1;
+        p->amp_attack = 0.03;
+        p->amp_decay = 0.2;
+        p->amp_sustain = 0.9;
+        p->amp_release = 0.1;
+        p->filter_decay = 0.2;
+        p->filter_sustain = 0.5;
+        p->filter_release = 0.1;
+        p->filter_cutoff = 0.5;
+        p->randomize_phase = 1;
+        p->noise_amount = 0.04;
+    }
+    // Chirp lead
+    else if (idx == 51)
+    {
+        p->osc1_mix = 1;
+        p->osc2_type = 2;
+        p->osc2_semitones = 12;
+        p->osc2_mix = 0.3;
+        p->amp_decay = 0.3;
+        p->amp_sustain = 0.6;
+        p->amp_release = 0.1;
+        p->filter_decay = 0.1;
+        p->filter_sustain = 0.4;
+        p->filter_release = 0.1;
+        p->filter_cutoff = 0.4;
+        p->filter_mod_amount = 0.4;
+        p->randomize_phase = 1;
+        p->env_to_pitch = 1;
+    }
+    // Reed lead
+    else if (idx == 52)
+    {
+        p->osc1_type = 3;
+        p->osc1_mix = 1;
+        p->osc2_type = 2;
+        p->osc2_semitones = 0.04;
+        p->osc2_mix = 0.4;
+        p->amp_attack = 0.03;
+        p->amp_decay = 0.3;
+        p->amp_sustain = 0.75;
+        p->amp_release = 0.08;
+        p->filter_decay = 0.2;
+        p->filter_sustain = 0.5;
+        p->filter_release = 0.08;
+        p->filter_cutoff = 0.3;
+        p->filter_resonance = 0.3;
+        p->filter_mod_amount = 0.35;
+        p->randomize_phase = 1;
+        p->distortion = 0.2;
+    }
+    // Fifth lead
+    else if (idx == 53)
+    {
+        p->osc1_type = 2;
+        p->osc1_mix = 1;
+        p->osc2_type = 2;
+        p->osc2_semitones = 7;
+        p->osc2_mix = 0.7;
+        p->amp_decay = 0.25;
+        p->amp_sustain = 0.7;
+        p->amp_release = 0.1;
+        p->filter_decay = 0.2;
+        p->filter_sustain = 0.5;
+        p->filter_release = 0.1;
+        p->filter_cutoff = 0.4;
+        p->filter_mod_amount = 0.3;
+        p->randomize_phase = 1;
+    }
+    // Vox lead 2
+    else if (idx == 54)
+    {
+        p->osc1_type = 4;
+        p->osc1_mix = 1;
+        p->osc2_type = 2;
+        p->osc2_semitones = 0.08;
+        p->osc2_mix = 0.4;
+        p->amp_decay = 0.3;
+        p->amp_sustain = 0.7;
+        p->amp_release = 0.1;
+        p->filter_decay = 0.2;
+        p->filter_sustain = 0.5;
+        p->filter_release = 0.1;
+        p->filter_cutoff = 0.4;
+        p->filter_mod_amount = 0.3;
+        p->randomize_phase = 1;
+        p->wt1_slot = 5;
+    }
+    // Clean guitar lead
+    else if (idx == 55)
+    {
+        p->osc1_type = 4;
+        p->osc1_mix = 1;
+        p->osc2_type = 3;
+        p->osc2_mix = 0.3;
+        p->amp_decay = 0.5;
+        p->amp_sustain = 0.5;
+        p->amp_release = 0.1;
+        p->filter_decay = 0.3;
+        p->filter_sustain = 0.4;
+        p->filter_release = 0.1;
+        p->filter_cutoff = 0.5;
+        p->filter_mod_amount = 0.3;
+        p->randomize_phase = 1;
+        p->distortion = 0.3;
+        p->wt1_slot = 1;
+    }
+    // Soft sine lead
+    else if (idx == 56)
+    {
+        p->osc1_mix = 1;
+        p->osc2_mix = 0.15;
+        p->amp_attack = 0.04;
+        p->amp_decay = 0.2;
+        p->amp_sustain = 0.8;
+        p->amp_release = 0.12;
+        p->filter_decay = 0.2;
+        p->filter_sustain = 0.5;
+        p->filter_release = 0.12;
+        p->filter_cutoff = 0.6;
+        p->filter_mod_amount = 0.1;
+        p->osc2_to_osc1_fm = 1;
+    }
+    // Acid lead
+    else if (idx == 57)
+    {
+        p->osc1_type = 2;
+        p->osc1_mix = 1;
+        p->osc2_type = 3;
+        p->osc2_mix = 0.5;
+        p->amp_decay = 0.25;
+        p->amp_sustain = 0.6;
+        p->amp_release = 0.05;
+        p->filter_decay = 0.12;
+        p->filter_sustain = 0.15;
+        p->filter_release = 0.05;
+        p->filter_cutoff = 0.15;
+        p->filter_resonance = 0.7;
+        p->filter_mod_amount = 0.7;
+        p->randomize_phase = 1;
+        p->distortion = 0.3;
+    }
+    // Octave square lead
+    else if (idx == 58)
+    {
+        p->osc1_type = 3;
+        p->osc1_mix = 1;
+        p->osc2_type = 3;
+        p->osc2_semitones = 12.1;
+        p->osc2_mix = 0.6;
+        p->amp_decay = 0.3;
+        p->amp_sustain = 0.7;
+        p->amp_release = 0.12;
+        p->filter_decay = 0.2;
+        p->filter_sustain = 0.5;
+        p->filter_release = 0.12;
+        p->filter_cutoff = 0.6;
+        p->filter_resonance = 0.1;
+        p->filter_mod_amount = 0.2;
+        p->randomize_phase = 1;
+    }
+    // Bright FM lead
+    else if (idx == 59)
+    {
+        p->osc1_type = 2;
+        p->osc1_mix = 1;
+        p->osc2_semitones = 19.01955;
+        p->osc2_mix = 0.2;
+        p->amp_decay = 0.3;
+        p->amp_sustain = 0.75;
+        p->amp_release = 0.1;
+        p->filter_decay = 0.2;
+        p->filter_sustain = 0.5;
+        p->filter_release = 0.1;
+        p->filter_cutoff = 0.55;
+        p->filter_mod_amount = 0.2;
+        p->osc2_to_osc1_fm = 1;
+    }
+    // Soft keys
+    else if (idx == 60)
     {
         p->osc1_type = 2;
         p->osc1_semitones = -12.000192;
@@ -883,7 +1128,7 @@ void get_preset(SynthParams *p, int idx)
         p->randomize_phase = 1;
     }
     // Brassy keys
-    else if (idx == 47)
+    else if (idx == 61)
     {
         p->osc1_type = 2;
         p->osc1_semitones = -0.055008;
@@ -902,7 +1147,7 @@ void get_preset(SynthParams *p, int idx)
         p->distortion = 0.006881;
     }
     // Bright keys
-    else if (idx == 48)
+    else if (idx == 62)
     {
         p->osc1_type = 2;
         p->osc1_mix = 0.41056;
@@ -917,7 +1162,7 @@ void get_preset(SynthParams *p, int idx)
         p->filter_mod_amount = 0.63762;
     }
     // Cool keys
-    else if (idx == 49)
+    else if (idx == 63)
     {
         p->osc1_type = 3;
         p->osc1_semitones = -0.024;
@@ -935,7 +1180,7 @@ void get_preset(SynthParams *p, int idx)
         p->noise_amount = 0.020642;
     }
     // E-piano
-    else if (idx == 50)
+    else if (idx == 64)
     {
         p->osc1_type = 1;
         p->osc1_mix = 0.612391;
@@ -953,7 +1198,7 @@ void get_preset(SynthParams *p, int idx)
         p->filter_mod_amount = 0.29359;
     }
     // Mellow keys
-    else if (idx == 51)
+    else if (idx == 65)
     {
         p->osc1_type = 1;
         p->osc1_semitones = 12;
@@ -966,7 +1211,7 @@ void get_preset(SynthParams *p, int idx)
         p->filter_cutoff = 0.667437;
     }
     // Piano
-    else if (idx == 52)
+    else if (idx == 66)
     {
         p->osc1_type = 2;
         p->osc1_semitones = -12;
@@ -984,7 +1229,7 @@ void get_preset(SynthParams *p, int idx)
         p->randomize_phase = 1;
     }
     // Rhodesy
-    else if (idx == 53)
+    else if (idx == 67)
     {
         p->osc1_type = 3;
         p->osc1_mix = 0.316525;
@@ -1002,7 +1247,7 @@ void get_preset(SynthParams *p, int idx)
         p->distortion = 0.119265;
     }
     // Sine keys
-    else if (idx == 54)
+    else if (idx == 68)
     {
         p->osc1_mix = 1;
         p->osc2_type = 3;
@@ -1017,7 +1262,7 @@ void get_preset(SynthParams *p, int idx)
         p->filter_mod_amount = 0.279813;
     }
     // Snappy keys
-    else if (idx == 55)
+    else if (idx == 69)
     {
         p->osc1_type = 2;
         p->osc1_semitones = -23.889888;
@@ -1034,7 +1279,7 @@ void get_preset(SynthParams *p, int idx)
         p->filter_mod_amount = 0.408266;
     }
     // Snowflakes
-    else if (idx == 56)
+    else if (idx == 70)
     {
         p->osc1_type = 1;
         p->osc1_semitones = -0.110112;
@@ -1055,7 +1300,7 @@ void get_preset(SynthParams *p, int idx)
         p->noise_amount = 0.160548;
     }
     // Bell FM
-    else if (idx == 57)
+    else if (idx == 71)
     {
         p->osc1_semitones = -0.024;
         p->osc1_mix = 1;
@@ -1075,7 +1320,7 @@ void get_preset(SynthParams *p, int idx)
         p->osc2_to_osc1_fm = 1;
     }
     // FM pluck keys
-    else if (idx == 58)
+    else if (idx == 72)
     {
         p->osc1_type = 2;
         p->osc1_semitones = -12.000192;
@@ -1093,7 +1338,7 @@ void get_preset(SynthParams *p, int idx)
         p->osc2_to_osc1_fm = 1;
     }
     // FM sine keys
-    else if (idx == 59)
+    else if (idx == 73)
     {
         p->osc1_semitones = -12.000192;
         p->osc1_mix = 1;
@@ -1108,7 +1353,7 @@ void get_preset(SynthParams *p, int idx)
         p->osc2_to_osc1_fm = 1;
     }
     // FM glass keys
-    else if (idx == 60)
+    else if (idx == 74)
     {
         p->osc1_type = 1;
         p->osc1_semitones = -0.110112;
@@ -1129,7 +1374,7 @@ void get_preset(SynthParams *p, int idx)
         p->osc2_to_osc1_fm = 1;
     }
     // Square octave keys
-    else if (idx == 61)
+    else if (idx == 75)
     {
         p->osc1_type = 3;
         p->osc1_mix = 1;
@@ -1148,7 +1393,7 @@ void get_preset(SynthParams *p, int idx)
         p->randomize_phase = 1;
     }
     // Dark FM e-piano
-    else if (idx == 62)
+    else if (idx == 76)
     {
         p->osc1_type = 1;
         p->osc1_mix = 0.612391;
@@ -1166,7 +1411,7 @@ void get_preset(SynthParams *p, int idx)
         p->osc2_to_osc1_fm = 1;
     }
     // FM saw pluck
-    else if (idx == 63)
+    else if (idx == 77)
     {
         p->osc1_type = 2;
         p->osc1_mix = 1;
@@ -1183,7 +1428,7 @@ void get_preset(SynthParams *p, int idx)
         p->osc2_to_osc1_fm = 1;
     }
     // FM tri keys
-    else if (idx == 64)
+    else if (idx == 78)
     {
         p->osc1_type = 1;
         p->osc1_semitones = 12;
@@ -1198,7 +1443,7 @@ void get_preset(SynthParams *p, int idx)
         p->note_offset = -12;
     }
     // Muted sine pluck
-    else if (idx == 65)
+    else if (idx == 79)
     {
         p->osc1_semitones = 12;
         p->osc1_mix = 0.67;
@@ -1217,7 +1462,7 @@ void get_preset(SynthParams *p, int idx)
         p->noise_amount = 0.065;
     }
     // FM click keys
-    else if (idx == 66)
+    else if (idx == 80)
     {
         p->osc1_type = 1;
         p->osc1_mix = 1;
@@ -1232,7 +1477,7 @@ void get_preset(SynthParams *p, int idx)
         p->osc2_to_osc1_fm = 1;
     }
     // Piano (wavetable)
-    else if (idx == 67)
+    else if (idx == 81)
     {
         p->osc1_type = 4;
         p->osc1_mix = 0.612391;
@@ -1253,7 +1498,7 @@ void get_preset(SynthParams *p, int idx)
         p->wt2_slot = 2;
     }
     // Bright piano (wavetable)
-    else if (idx == 68)
+    else if (idx == 82)
     {
         p->osc1_type = 4;
         p->osc1_semitones = 12.021312;
@@ -1274,7 +1519,7 @@ void get_preset(SynthParams *p, int idx)
         p->wt2_slot = 2;
     }
     // FM pluck
-    else if (idx == 69)
+    else if (idx == 83)
     {
         p->osc1_type = 4;
         p->osc1_semitones = -12.000192;
@@ -1293,7 +1538,7 @@ void get_preset(SynthParams *p, int idx)
         p->wt1_slot = 2;
     }
     // Vox pluck
-    else if (idx == 70)
+    else if (idx == 84)
     {
         p->osc1_type = 4;
         p->osc1_semitones = -12.000192;
@@ -1313,7 +1558,7 @@ void get_preset(SynthParams *p, int idx)
         p->wt2_slot = 5;
     }
     // WT piano keys
-    else if (idx == 71)
+    else if (idx == 85)
     {
         p->osc1_type = 4;
         p->osc1_semitones = 12;
@@ -1332,7 +1577,7 @@ void get_preset(SynthParams *p, int idx)
         p->note_offset = -12;
     }
     // Piano guitar layer
-    else if (idx == 72)
+    else if (idx == 86)
     {
         p->osc1_type = 4;
         p->osc1_semitones = 0.027504;
@@ -1356,7 +1601,7 @@ void get_preset(SynthParams *p, int idx)
         p->note_offset = -12;
     }
     // Guitar saw pluck
-    else if (idx == 73)
+    else if (idx == 87)
     {
         p->osc1_type = 4;
         p->osc1_semitones = -0.055008;
@@ -1375,7 +1620,7 @@ void get_preset(SynthParams *p, int idx)
         p->wt1_slot = 1;
     }
     // Vox tri pluck
-    else if (idx == 74)
+    else if (idx == 88)
     {
         p->osc1_type = 4;
         p->osc1_semitones = -23.889888;
@@ -1394,7 +1639,7 @@ void get_preset(SynthParams *p, int idx)
         p->note_offset = 24;
     }
     // Piano snare layer
-    else if (idx == 75)
+    else if (idx == 89)
     {
         p->osc1_type = 4;
         p->osc1_semitones = 0.110112;
@@ -1417,8 +1662,635 @@ void get_preset(SynthParams *p, int idx)
         p->wt2_slot = 2;
         p->note_offset = -12;
     }
+    // Tine EP
+    else if (idx == 90)
+    {
+        p->osc1_mix = 1;
+        p->osc2_semitones = 24;
+        p->osc2_mix = 0.35;
+        p->amp_decay = 0.25;
+        p->amp_sustain = 0.3;
+        p->amp_release = 0.12;
+        p->filter_decay = 0.2;
+        p->filter_sustain = 0.4;
+        p->filter_release = 0.1;
+        p->filter_cutoff = 0.6;
+        p->filter_mod_amount = 0.2;
+        p->osc2_to_osc1_fm = 1;
+    }
+    // Soft EP
+    else if (idx == 91)
+    {
+        p->osc1_mix = 1;
+        p->osc2_type = 3;
+        p->osc2_semitones = 24;
+        p->osc2_mix = 0.2;
+        p->amp_decay = 0.45;
+        p->amp_sustain = 0.25;
+        p->amp_release = 0.15;
+        p->filter_decay = 0.3;
+        p->filter_sustain = 0.3;
+        p->filter_release = 0.15;
+        p->filter_cutoff = 0.3;
+        p->filter_mod_amount = 0.2;
+        p->osc2_to_osc1_fm = 1;
+    }
+    // Wurly
+    else if (idx == 92)
+    {
+        p->osc1_type = 3;
+        p->osc1_mix = 0.6;
+        p->osc2_type = 1;
+        p->osc2_semitones = 12;
+        p->osc2_mix = 0.4;
+        p->amp_decay = 0.22;
+        p->amp_sustain = 0.35;
+        p->amp_release = 0.1;
+        p->filter_decay = 0.12;
+        p->filter_sustain = 0.2;
+        p->filter_release = 0.1;
+        p->filter_cutoff = 0.3;
+        p->filter_resonance = 0.25;
+        p->filter_mod_amount = 0.5;
+        p->randomize_phase = 1;
+        p->distortion = 0.15;
+        p->osc2_to_osc1_fm = 1;
+    }
+    // Clav
+    else if (idx == 93)
+    {
+        p->osc1_type = 3;
+        p->osc1_mix = 0.8;
+        p->osc2_type = 2;
+        p->osc2_semitones = 12;
+        p->osc2_mix = 0.3;
+        p->amp_decay = 0.08;
+        p->amp_sustain = 0.15;
+        p->amp_release = 0.03;
+        p->filter_decay = 0.05;
+        p->filter_sustain = 0.1;
+        p->filter_release = 0.03;
+        p->filter_cutoff = 0.25;
+        p->filter_resonance = 0.55;
+        p->filter_mod_amount = 0.5;
+        p->randomize_phase = 1;
+    }
+    // Toy piano
+    else if (idx == 94)
+    {
+        p->osc1_type = 1;
+        p->osc1_semitones = -12;
+        p->osc1_mix = 1;
+        p->osc2_semitones = 19.01955;
+        p->osc2_mix = 0.3;
+        p->amp_decay = 0.12;
+        p->amp_sustain = 0.05;
+        p->amp_release = 0.08;
+        p->filter_decay = 0.1;
+        p->filter_sustain = 0.5;
+        p->filter_release = 0.1;
+        p->filter_cutoff = 0.45;
+        p->osc2_to_osc1_fm = 1;
+        p->note_offset = 12;
+    }
+    // Piano layer
+    else if (idx == 95)
+    {
+        p->osc1_type = 4;
+        p->osc1_mix = 1;
+        p->osc2_semitones = -12;
+        p->osc2_mix = 0.25;
+        p->amp_decay = 0.35;
+        p->amp_sustain = 0.2;
+        p->amp_release = 0.15;
+        p->filter_decay = 0.2;
+        p->filter_sustain = 0.3;
+        p->filter_release = 0.15;
+        p->filter_cutoff = 0.55;
+        p->filter_mod_amount = 0.2;
+        p->randomize_phase = 1;
+        p->osc2_to_osc1_fm = 1;
+        p->wt1_slot = 2;
+    }
+    // Felt piano
+    else if (idx == 96)
+    {
+        p->osc1_type = 4;
+        p->osc1_mix = 0.9;
+        p->osc2_type = 4;
+        p->osc2_mix = 0.5;
+        p->amp_decay = 0.4;
+        p->amp_sustain = 0.15;
+        p->amp_release = 0.2;
+        p->filter_decay = 0.3;
+        p->filter_sustain = 0.2;
+        p->filter_release = 0.2;
+        p->filter_cutoff = 0.18;
+        p->filter_resonance = 0.1;
+        p->filter_mod_amount = 0.15;
+        p->randomize_phase = 1;
+        p->wt1_slot = 2;
+        p->wt2_slot = 2;
+    }
+    // Harpsichord
+    else if (idx == 97)
+    {
+        p->osc1_type = 2;
+        p->osc1_mix = 0.2;
+        p->osc2_type = 4;
+        p->osc2_semitones = 12;
+        p->osc2_mix = 0.66;
+        p->amp_decay = 0.15;
+        p->amp_release = 0.12;
+        p->filter_decay = 0.1;
+        p->filter_sustain = 0.3;
+        p->filter_release = 0.1;
+        p->filter_cutoff = 0.7;
+        p->filter_mod_amount = 0.3;
+        p->randomize_phase = 1;
+        p->distortion = 0.05;
+        p->wt2_slot = 1;
+    }
+    // Synth piano
+    else if (idx == 98)
+    {
+        p->osc1_type = 2;
+        p->osc1_mix = 1;
+        p->osc2_type = 2;
+        p->osc2_semitones = 12.05;
+        p->osc2_mix = 0.5;
+        p->amp_decay = 0.3;
+        p->amp_sustain = 0.35;
+        p->amp_release = 0.2;
+        p->filter_decay = 0.15;
+        p->filter_sustain = 0.15;
+        p->filter_release = 0.2;
+        p->filter_cutoff = 0.2;
+        p->filter_resonance = 0.25;
+        p->filter_mod_amount = 0.45;
+        p->randomize_phase = 1;
+    }
+    // Glass EP
+    else if (idx == 99)
+    {
+        p->osc1_mix = 1;
+        p->osc2_type = 1;
+        p->osc2_semitones = 19.01955;
+        p->osc2_mix = 0.25;
+        p->amp_decay = 0.3;
+        p->amp_sustain = 0.25;
+        p->amp_release = 0.18;
+        p->filter_decay = 0.2;
+        p->filter_sustain = 0.4;
+        p->filter_release = 0.15;
+        p->filter_cutoff = 0.3;
+        p->filter_mod_amount = 0.1;
+        p->osc2_to_osc1_fm = 1;
+    }
+    // Hollow keys
+    else if (idx == 100)
+    {
+        p->osc1_type = 1;
+        p->osc1_mix = 1;
+        p->osc2_type = 4;
+        p->osc2_semitones = -12;
+        p->osc2_mix = 1;
+        p->amp_decay = 0.25;
+        p->amp_sustain = 0.3;
+        p->amp_release = 0.12;
+        p->filter_decay = 0.15;
+        p->filter_sustain = 0.2;
+        p->filter_release = 0.12;
+        p->filter_cutoff = 0.063;
+        p->filter_resonance = 0.55;
+        p->filter_mod_amount = 0.35;
+        p->randomize_phase = 1;
+        p->wt2_slot = 2;
+    }
+    // Lofi EP
+    else if (idx == 101)
+    {
+        p->osc1_type = 1;
+        p->osc1_mix = 1;
+        p->osc2_semitones = 12;
+        p->osc2_mix = 0.4;
+        p->amp_decay = 0.35;
+        p->amp_sustain = 0.3;
+        p->amp_release = 0.1;
+        p->filter_decay = 0.2;
+        p->filter_sustain = 0.3;
+        p->filter_release = 0.1;
+        p->filter_cutoff = 0.15;
+        p->filter_mod_amount = 0.2;
+        p->randomize_phase = 1;
+        p->distortion = 0.35;
+        p->noise_amount = 0.06;
+    }
+    // Stage keys
+    else if (idx == 102)
+    {
+        p->osc1_type = 1;
+        p->osc1_mix = 1;
+        p->osc2_type = 4;
+        p->osc2_semitones = -12;
+        p->osc2_mix = 0.33;
+        p->amp_decay = 0.25;
+        p->amp_sustain = 0.45;
+        p->amp_release = 0.12;
+        p->filter_decay = 0.2;
+        p->filter_sustain = 0.4;
+        p->filter_release = 0.12;
+        p->filter_cutoff = 0.45;
+        p->filter_mod_amount = 0.3;
+        p->osc2_to_osc1_fm = 1;
+        p->wt2_slot = 2;
+    }
+    // Dark keys
+    else if (idx == 103)
+    {
+        p->osc1_type = 2;
+        p->osc1_mix = 1;
+        p->osc2_type = 3;
+        p->osc2_semitones = 0.08;
+        p->osc2_mix = 0.7;
+        p->amp_decay = 0.3;
+        p->amp_sustain = 0.5;
+        p->amp_release = 0.12;
+        p->filter_decay = 0.3;
+        p->filter_sustain = 0.3;
+        p->filter_release = 0.12;
+        p->filter_cutoff = 0.12;
+        p->filter_resonance = 0.2;
+        p->filter_mod_amount = 0.25;
+        p->randomize_phase = 1;
+    }
+    // Marimba
+    else if (idx == 104)
+    {
+        p->osc1_mix = 1;
+        p->osc2_semitones = 24;
+        p->osc2_mix = 0.4;
+        p->amp_decay = 0.06;
+        p->amp_release = 0.06;
+        p->filter_decay = 0.019;
+        p->filter_release = 0.1;
+        p->filter_cutoff = 0.335;
+        p->filter_mod_amount = 0.27;
+        p->osc2_to_osc1_fm = 1;
+    }
+    // Kalimba
+    else if (idx == 105)
+    {
+        p->osc1_mix = 1;
+        p->osc2_type = 1;
+        p->osc2_semitones = 19.01955;
+        p->osc2_mix = 0.25;
+        p->amp_decay = 0.09;
+        p->amp_release = 0.08;
+        p->filter_decay = 0.03;
+        p->filter_release = 0.1;
+        p->filter_cutoff = 0.4;
+        p->filter_mod_amount = 0.3;
+        p->osc2_to_osc1_fm = 1;
+    }
+    // Harp pluck
+    else if (idx == 106)
+    {
+        p->osc1_type = 1;
+        p->osc1_mix = 1;
+        p->osc2_type = 4;
+        p->osc2_semitones = -12;
+        p->osc2_mix = 0.15;
+        p->amp_decay = 0.25;
+        p->amp_release = 0.25;
+        p->filter_decay = 0.08;
+        p->filter_release = 0.2;
+        p->filter_cutoff = 0.3;
+        p->filter_resonance = 0.2;
+        p->filter_mod_amount = 0.4;
+        p->randomize_phase = 1;
+        p->osc2_to_osc1_fm = 1;
+        p->wt2_slot = 1;
+    }
+    // Koto
+    else if (idx == 107)
+    {
+        p->osc1_type = 2;
+        p->osc1_mix = 1;
+        p->osc2_type = 4;
+        p->osc2_semitones = -12;
+        p->osc2_mix = 0.2;
+        p->amp_decay = 0.12;
+        p->amp_release = 0.1;
+        p->filter_decay = 0.06;
+        p->filter_release = 0.1;
+        p->filter_cutoff = 0.2;
+        p->filter_resonance = 0.4;
+        p->filter_mod_amount = 0.55;
+        p->randomize_phase = 1;
+        p->osc2_to_osc1_fm = 1;
+        p->wt2_slot = 1;
+    }
+    // Pizzicato
+    else if (idx == 108)
+    {
+        p->osc1_type = 2;
+        p->osc1_mix = 1;
+        p->osc2_type = 1;
+        p->osc2_semitones = 12;
+        p->osc2_mix = 0.5;
+        p->amp_decay = 0.05;
+        p->amp_release = 0.05;
+        p->filter_decay = 0.05;
+        p->filter_release = 0.05;
+        p->filter_cutoff = 0.2;
+        p->filter_resonance = 0.2;
+        p->filter_mod_amount = 0.4;
+    }
+    // Clean guitar pluck
+    else if (idx == 109)
+    {
+        p->osc1_type = 4;
+        p->osc1_mix = 1;
+        p->osc2_type = 1;
+        p->osc2_semitones = -12;
+        p->osc2_mix = 0.1;
+        p->amp_decay = 0.5;
+        p->amp_sustain = 0.049;
+        p->amp_release = 0.065;
+        p->filter_decay = 0.1;
+        p->filter_release = 0.1;
+        p->filter_cutoff = 0.28;
+        p->filter_resonance = 0.301;
+        p->filter_mod_amount = 0.3;
+        p->randomize_phase = 1;
+        p->distortion = 0.014;
+        p->osc2_to_osc1_fm = 1;
+        p->wt1_slot = 1;
+    }
+    // Steel drum
+    else if (idx == 110)
+    {
+        p->osc1_type = 1;
+        p->osc1_mix = 1;
+        p->osc2_semitones = 19.01955;
+        p->osc2_mix = 0.5;
+        p->amp_decay = 0.18;
+        p->amp_release = 0.1;
+        p->filter_attack = 0.063;
+        p->filter_decay = 0.037;
+        p->filter_sustain = 0.5;
+        p->filter_release = 0.1;
+        p->filter_cutoff = 0.344;
+        p->osc2_to_osc1_fm = 1;
+    }
+    // Music box
+    else if (idx == 111)
+    {
+        p->osc1_semitones = 12;
+        p->osc1_mix = 1;
+        p->osc2_semitones = 12.048;
+        p->osc2_mix = 0.243;
+        p->amp_decay = 0.055;
+        p->amp_release = 0.2;
+        p->filter_decay = 0.1;
+        p->filter_sustain = 0.5;
+        p->filter_release = 0.1;
+        p->filter_cutoff = 0.641;
+        p->osc2_to_osc1_fm = 1;
+    }
+    // Square pluck
+    else if (idx == 112)
+    {
+        p->osc1_type = 3;
+        p->osc1_mix = 1;
+        p->osc2_type = 3;
+        p->osc2_semitones = 0.07;
+        p->osc2_mix = 1;
+        p->amp_decay = 0.1;
+        p->amp_release = 0.06;
+        p->filter_decay = 0.07;
+        p->filter_release = 0.06;
+        p->filter_cutoff = 0.25;
+        p->filter_resonance = 0.5;
+        p->filter_mod_amount = 0.6;
+        p->randomize_phase = 1;
+    }
+    // Bubble pluck
+    else if (idx == 113)
+    {
+        p->osc1_mix = 1;
+        p->osc2_type = 1;
+        p->osc2_semitones = 12;
+        p->osc2_mix = 0.5;
+        p->amp_decay = 0.08;
+        p->amp_release = 0.06;
+        p->filter_decay = 0.04;
+        p->filter_release = 0.05;
+        p->filter_cutoff = 0.4;
+        p->filter_resonance = 0.6;
+        p->filter_mod_amount = 0.5;
+        p->randomize_phase = 1;
+        p->env_to_pitch = 1;
+    }
+    // Fifth arp
+    else if (idx == 114)
+    {
+        p->osc1_type = 2;
+        p->osc1_mix = 1;
+        p->osc2_type = 2;
+        p->osc2_semitones = 7;
+        p->osc2_mix = 0.7;
+        p->amp_decay = 0.1;
+        p->amp_sustain = 0.05;
+        p->amp_release = 0.05;
+        p->filter_decay = 0.08;
+        p->filter_release = 0.05;
+        p->filter_cutoff = 0.22;
+        p->filter_resonance = 0.3;
+        p->filter_mod_amount = 0.5;
+        p->randomize_phase = 1;
+    }
+    // Choir pluck
+    else if (idx == 115)
+    {
+        p->osc1_type = 4;
+        p->osc1_mix = 1;
+        p->osc2_type = 4;
+        p->osc2_semitones = -12;
+        p->osc2_mix = 0.5;
+        p->amp_decay = 0.2;
+        p->amp_release = 0.15;
+        p->filter_decay = 0.15;
+        p->filter_sustain = 0.2;
+        p->filter_release = 0.15;
+        p->filter_cutoff = 0.45;
+        p->filter_mod_amount = 0.2;
+        p->randomize_phase = 1;
+        p->osc2_to_osc1_fm = 1;
+        p->wt1_slot = 5;
+        p->wt2_slot = 5;
+    }
+    // Bell 2x
+    else if (idx == 116)
+    {
+        p->osc1_mix = 1;
+        p->osc2_semitones = 12;
+        p->osc2_mix = 0.6;
+        p->amp_decay = 0.143;
+        p->amp_release = 0.3;
+        p->filter_decay = 0.2;
+        p->filter_sustain = 1;
+        p->filter_release = 0.2;
+        p->filter_cutoff = 1;
+        p->osc2_to_osc1_fm = 1;
+    }
+    // Tubular bell
+    else if (idx == 117)
+    {
+        p->osc1_semitones = -12;
+        p->osc1_mix = 1;
+        p->osc2_semitones = 19.01955;
+        p->osc2_mix = 0.5;
+        p->amp_decay = 0.6;
+        p->amp_release = 0.3;
+        p->filter_decay = 0.2;
+        p->filter_sustain = 1;
+        p->filter_release = 0.2;
+        p->filter_cutoff = 0.8;
+        p->osc2_to_osc1_fm = 1;
+        p->note_offset = 12;
+    }
+    // Glockenspiel
+    else if (idx == 118)
+    {
+        p->osc1_mix = 1;
+        p->osc2_semitones = 24;
+        p->osc2_mix = 0.3;
+        p->amp_decay = 0.12;
+        p->amp_release = 0.25;
+        p->filter_decay = 0.2;
+        p->filter_sustain = 1;
+        p->filter_release = 0.2;
+        p->filter_cutoff = 1;
+        p->osc2_to_osc1_fm = 1;
+        p->note_offset = 12;
+    }
+    // Celesta
+    else if (idx == 119)
+    {
+        p->osc1_type = 1;
+        p->osc1_mix = 1;
+        p->osc2_semitones = 24;
+        p->osc2_mix = 0.2;
+        p->amp_decay = 0.12;
+        p->amp_release = 0.2;
+        p->filter_decay = 0.2;
+        p->filter_sustain = 1;
+        p->filter_release = 0.2;
+        p->filter_cutoff = 0.7;
+        p->osc2_to_osc1_fm = 1;
+    }
+    // Vibraphone
+    else if (idx == 120)
+    {
+        p->osc1_mix = 1;
+        p->osc2_semitones = 24;
+        p->osc2_mix = 0.2;
+        p->amp_decay = 0.068;
+        p->amp_sustain = 0.111;
+        p->amp_release = 0.132;
+        p->filter_decay = 0.2;
+        p->filter_sustain = 1;
+        p->filter_release = 0.2;
+        p->filter_cutoff = 1;
+        p->randomize_phase = 1;
+    }
+    // Crystal
+    else if (idx == 121)
+    {
+        p->osc1_type = 1;
+        p->osc1_semitones = -12;
+        p->osc1_mix = 1;
+        p->osc2_semitones = 15.863137;
+        p->osc2_mix = 0.15;
+        p->amp_decay = 0.12;
+        p->amp_release = 0.3;
+        p->filter_decay = 0.2;
+        p->filter_sustain = 1;
+        p->filter_release = 0.2;
+        p->filter_cutoff = 1;
+        p->osc2_to_osc1_fm = 1;
+        p->note_offset = 12;
+    }
+    // Gamelan
+    else if (idx == 122)
+    {
+        p->osc1_mix = 1;
+        p->osc2_type = 3;
+        p->osc2_semitones = 19.01955;
+        p->osc2_mix = 0.2;
+        p->amp_decay = 0.2;
+        p->amp_release = 0.2;
+        p->filter_decay = 0.3;
+        p->filter_sustain = 0.3;
+        p->filter_release = 0.2;
+        p->filter_cutoff = 0.6;
+        p->filter_mod_amount = 0.2;
+        p->osc2_to_osc1_fm = 1;
+    }
+    // Bell pad
+    else if (idx == 123)
+    {
+        p->osc1_mix = 1;
+        p->osc2_semitones = 12;
+        p->osc2_mix = 0.3;
+        p->amp_attack = 0.1;
+        p->amp_decay = 0.6;
+        p->amp_sustain = 0.3;
+        p->amp_release = 0.25;
+        p->filter_attack = 0.2;
+        p->filter_decay = 0.4;
+        p->filter_sustain = 0.5;
+        p->filter_release = 0.25;
+        p->filter_cutoff = 0.5;
+        p->filter_mod_amount = 0.3;
+        p->osc2_to_osc1_fm = 1;
+    }
+    // Chime
+    else if (idx == 124)
+    {
+        p->osc1_semitones = 12;
+        p->osc1_mix = 1;
+        p->osc2_semitones = 23.904;
+        p->osc2_mix = 0.765;
+        p->amp_decay = 0.25;
+        p->amp_release = 0.3;
+        p->filter_decay = 0.2;
+        p->filter_sustain = 1;
+        p->filter_release = 0.2;
+        p->filter_cutoff = 1;
+        p->randomize_phase = 1;
+        p->noise_amount = 0.02;
+    }
+    // Hand bell
+    else if (idx == 125)
+    {
+        p->osc1_mix = 1;
+        p->osc2_semitones = 12;
+        p->osc2_mix = 0.8;
+        p->amp_decay = 0.15;
+        p->amp_release = 0.2;
+        p->filter_decay = 0.2;
+        p->filter_sustain = 0.4;
+        p->filter_release = 0.2;
+        p->filter_cutoff = 0.7;
+        p->filter_mod_amount = 0.2;
+        p->distortion = 0.2;
+        p->osc2_to_osc1_fm = 1;
+    }
     // Brass pad
-    else if (idx == 76)
+    else if (idx == 126)
     {
         p->osc1_type = 2;
         p->osc1_semitones = -0.137616;
@@ -1435,7 +2307,7 @@ void get_preset(SynthParams *p, int idx)
         p->filter_mod_amount = 0.261464;
     }
     // Dreamy pad
-    else if (idx == 77)
+    else if (idx == 127)
     {
         p->osc1_type = 2;
         p->osc1_semitones = 0.067056;
@@ -1458,7 +2330,7 @@ void get_preset(SynthParams *p, int idx)
         p->distortion = 0.146788;
     }
     // Mellow pad
-    else if (idx == 78)
+    else if (idx == 128)
     {
         p->osc1_type = 2;
         p->osc1_semitones = -0.055056;
@@ -1478,7 +2350,7 @@ void get_preset(SynthParams *p, int idx)
         p->filter_mod_amount = 0.389917;
     }
     // Piano pad
-    else if (idx == 79)
+    else if (idx == 129)
     {
         p->osc1_type = 2;
         p->osc1_semitones = 0.027504;
@@ -1496,7 +2368,7 @@ void get_preset(SynthParams *p, int idx)
         p->distortion = 0.341738;
     }
     // Slow pad
-    else if (idx == 80)
+    else if (idx == 130)
     {
         p->osc1_type = 2;
         p->osc1_semitones = -0.055008;
@@ -1517,7 +2389,7 @@ void get_preset(SynthParams *p, int idx)
         p->randomize_phase = 1;
     }
     // Soft pad
-    else if (idx == 81)
+    else if (idx == 131)
     {
         p->osc1_type = 2;
         p->osc1_semitones = 0.027504;
@@ -1538,7 +2410,7 @@ void get_preset(SynthParams *p, int idx)
         p->randomize_phase = 1;
     }
     // Soft strings
-    else if (idx == 82)
+    else if (idx == 132)
     {
         p->osc1_type = 2;
         p->osc1_semitones = 0.055056;
@@ -1559,7 +2431,7 @@ void get_preset(SynthParams *p, int idx)
         p->randomize_phase = 1;
     }
     // Synth strings
-    else if (idx == 83)
+    else if (idx == 133)
     {
         p->osc1_type = 2;
         p->osc1_semitones = 0.110112;
@@ -1580,7 +2452,7 @@ void get_preset(SynthParams *p, int idx)
         p->noise_amount = 0.029816;
     }
     // Synth strings 2
-    else if (idx == 84)
+    else if (idx == 134)
     {
         p->osc1_type = 2;
         p->osc1_semitones = -23.889888;
@@ -1598,7 +2470,7 @@ void get_preset(SynthParams *p, int idx)
         p->filter_mod_amount = 1;
     }
     // Dark pad
-    else if (idx == 85)
+    else if (idx == 135)
     {
         p->osc1_type = 2;
         p->osc1_semitones = -12.000192;
@@ -1620,7 +2492,7 @@ void get_preset(SynthParams *p, int idx)
         p->note_offset = -12;
     }
     // Dusty warm pad
-    else if (idx == 86)
+    else if (idx == 136)
     {
         p->osc1_type = 2;
         p->osc1_semitones = 0.067056;
@@ -1644,8 +2516,422 @@ void get_preset(SynthParams *p, int idx)
         p->wt2_slot = 2;
         p->note_offset = -12;
     }
+    // Warm pad
+    else if (idx == 137)
+    {
+        p->osc1_type = 2;
+        p->osc1_mix = 1;
+        p->osc2_type = 1;
+        p->osc2_semitones = -12;
+        p->osc2_mix = 0.6;
+        p->amp_attack = 0.25;
+        p->amp_decay = 0.4;
+        p->amp_sustain = 0.8;
+        p->amp_release = 0.3;
+        p->filter_attack = 0.291;
+        p->filter_decay = 0.4;
+        p->filter_sustain = 0.5;
+        p->filter_release = 0.25;
+        p->filter_cutoff = 0.167;
+        p->filter_resonance = 0.195;
+        p->filter_mod_amount = 0.1;
+        p->randomize_phase = 1;
+    }
+    // Choir pad
+    else if (idx == 138)
+    {
+        p->osc1_type = 4;
+        p->osc1_mix = 1;
+        p->osc2_type = 4;
+        p->osc2_semitones = 0.1;
+        p->osc2_mix = 1;
+        p->amp_attack = 0.3;
+        p->amp_decay = 0.3;
+        p->amp_sustain = 0.8;
+        p->amp_release = 0.25;
+        p->filter_attack = 0.3;
+        p->filter_decay = 0.3;
+        p->filter_sustain = 0.5;
+        p->filter_release = 0.25;
+        p->filter_cutoff = 0.4;
+        p->filter_mod_amount = 0.1;
+        p->randomize_phase = 1;
+        p->wt1_slot = 5;
+        p->wt2_slot = 5;
+    }
+    // Glass pad
+    else if (idx == 139)
+    {
+        p->osc1_mix = 1;
+        p->osc2_semitones = 12;
+        p->osc2_mix = 0.2;
+        p->amp_attack = 0.3;
+        p->amp_decay = 0.3;
+        p->amp_sustain = 0.8;
+        p->amp_release = 0.25;
+        p->filter_attack = 0.4;
+        p->filter_decay = 0.3;
+        p->filter_sustain = 0.5;
+        p->filter_release = 0.25;
+        p->filter_cutoff = 0.6;
+        p->filter_mod_amount = 0.2;
+        p->osc2_to_osc1_fm = 1;
+    }
+    // Hollow pad
+    else if (idx == 140)
+    {
+        p->osc1_type = 3;
+        p->osc1_mix = 1;
+        p->osc2_type = 3;
+        p->osc2_semitones = -12.08;
+        p->osc2_mix = 0.6;
+        p->amp_attack = 0.4;
+        p->amp_decay = 0.3;
+        p->amp_sustain = 0.7;
+        p->amp_release = 0.25;
+        p->filter_attack = 0.5;
+        p->filter_decay = 0.5;
+        p->filter_sustain = 0.4;
+        p->filter_release = 0.25;
+        p->filter_cutoff = 0.25;
+        p->filter_resonance = 0.3;
+        p->filter_mod_amount = 0.3;
+        p->randomize_phase = 1;
+    }
+    // Soft piano pad
+    else if (idx == 141)
+    {
+        p->osc1_type = 4;
+        p->osc1_mix = 1;
+        p->osc2_type = 1;
+        p->osc2_semitones = -12;
+        p->osc2_mix = 0.6;
+        p->amp_attack = 0.25;
+        p->amp_decay = 0.4;
+        p->amp_sustain = 0.8;
+        p->amp_release = 0.3;
+        p->filter_attack = 0.291;
+        p->filter_decay = 0.4;
+        p->filter_sustain = 0.5;
+        p->filter_release = 0.25;
+        p->filter_cutoff = 0.167;
+        p->filter_resonance = 0.195;
+        p->filter_mod_amount = 0.1;
+        p->randomize_phase = 1;
+        p->wt1_slot = 2;
+    }
+    // Otherworld pad
+    else if (idx == 142)
+    {
+        p->osc1_type = 4;
+        p->osc1_mix = 1;
+        p->osc2_type = 1;
+        p->osc2_semitones = -12;
+        p->osc2_mix = 0.6;
+        p->amp_attack = 0.25;
+        p->amp_decay = 0.4;
+        p->amp_sustain = 0.8;
+        p->amp_release = 0.3;
+        p->filter_attack = 0.291;
+        p->filter_decay = 0.4;
+        p->filter_sustain = 0.5;
+        p->filter_release = 0.25;
+        p->filter_cutoff = 0.167;
+        p->filter_resonance = 0.195;
+        p->filter_mod_amount = 0.1;
+        p->randomize_phase = 1;
+        p->wt1_slot = 5;
+    }
+    // Swell strings
+    else if (idx == 143)
+    {
+        p->osc1_type = 2;
+        p->osc1_mix = 1;
+        p->osc2_type = 2;
+        p->osc2_semitones = 12.1;
+        p->osc2_mix = 0.5;
+        p->amp_attack = 0.5;
+        p->amp_decay = 0.4;
+        p->amp_sustain = 0.8;
+        p->amp_release = 0.2;
+        p->filter_attack = 0.55;
+        p->filter_decay = 0.5;
+        p->filter_sustain = 0.6;
+        p->filter_release = 0.2;
+        p->filter_cutoff = 0.3;
+        p->filter_mod_amount = 0.4;
+        p->randomize_phase = 1;
+    }
+    // Sweep pad
+    else if (idx == 144)
+    {
+        p->osc1_type = 2;
+        p->osc1_mix = 1;
+        p->osc2_type = 3;
+        p->osc2_semitones = 0.08;
+        p->osc2_mix = 1;
+        p->amp_attack = 0.3;
+        p->amp_decay = 0.3;
+        p->amp_sustain = 0.8;
+        p->amp_release = 0.25;
+        p->filter_attack = 0.7;
+        p->filter_decay = 1;
+        p->filter_sustain = 0.5;
+        p->filter_release = 0.25;
+        p->filter_cutoff = 0.08;
+        p->filter_resonance = 0.45;
+        p->filter_mod_amount = 0.6;
+        p->randomize_phase = 1;
+    }
+    // Air pad
+    else if (idx == 145)
+    {
+        p->osc1_type = 1;
+        p->osc1_mix = 1;
+        p->osc2_semitones = 12;
+        p->osc2_mix = 0.3;
+        p->amp_attack = 0.4;
+        p->amp_decay = 0.3;
+        p->amp_sustain = 0.8;
+        p->amp_release = 0.3;
+        p->filter_attack = 0.5;
+        p->filter_decay = 0.3;
+        p->filter_sustain = 0.5;
+        p->filter_release = 0.3;
+        p->filter_cutoff = 0.35;
+        p->filter_resonance = 0.2;
+        p->filter_mod_amount = 0.2;
+        p->randomize_phase = 1;
+        p->noise_amount = 0.2;
+    }
+    // Piano pad 2
+    else if (idx == 146)
+    {
+        p->osc1_type = 4;
+        p->osc1_mix = 1;
+        p->osc2_type = 2;
+        p->osc2_semitones = 0.08;
+        p->osc2_mix = 0.4;
+        p->amp_attack = 0.25;
+        p->amp_decay = 0.3;
+        p->amp_sustain = 0.7;
+        p->amp_release = 0.25;
+        p->filter_attack = 0.3;
+        p->filter_decay = 0.3;
+        p->filter_sustain = 0.5;
+        p->filter_release = 0.25;
+        p->filter_cutoff = 0.3;
+        p->filter_mod_amount = 0.2;
+        p->randomize_phase = 1;
+        p->wt1_slot = 2;
+    }
+    // Dark drone
+    else if (idx == 147)
+    {
+        p->osc1_type = 2;
+        p->osc1_semitones = -12;
+        p->osc1_mix = 1;
+        p->osc2_type = 3;
+        p->osc2_semitones = -12.1;
+        p->osc2_mix = 0.7;
+        p->amp_attack = 0.5;
+        p->amp_decay = 0.3;
+        p->amp_sustain = 1;
+        p->amp_release = 0.3;
+        p->filter_attack = 0.6;
+        p->filter_decay = 0.3;
+        p->filter_sustain = 0.5;
+        p->filter_release = 0.3;
+        p->filter_cutoff = 0.1;
+        p->filter_resonance = 0.3;
+        p->filter_mod_amount = 0.2;
+        p->randomize_phase = 1;
+        p->distortion = 0.1;
+    }
+    // Vox shimmer
+    else if (idx == 148)
+    {
+        p->osc1_type = 4;
+        p->osc1_semitones = 12;
+        p->osc1_mix = 1;
+        p->osc2_semitones = 12.05;
+        p->osc2_mix = 0.3;
+        p->amp_attack = 0.35;
+        p->amp_decay = 0.3;
+        p->amp_sustain = 0.8;
+        p->amp_release = 0.3;
+        p->filter_decay = 0.2;
+        p->filter_sustain = 0.5;
+        p->filter_release = 0.2;
+        p->filter_cutoff = 0.7;
+        p->randomize_phase = 1;
+        p->wt1_slot = 5;
+    }
+    // Drawbar organ
+    else if (idx == 149)
+    {
+        p->osc1_semitones = -0.048;
+        p->osc1_mix = 1;
+        p->osc2_semitones = 12.048;
+        p->osc2_mix = 0.7;
+        p->amp_sustain = 1;
+        p->amp_release = 0.03;
+        p->filter_sustain = 1;
+        p->filter_cutoff = 1;
+        p->randomize_phase = 1;
+    }
+    // Perc organ
+    else if (idx == 150)
+    {
+        p->osc1_semitones = -0.048;
+        p->osc1_mix = 1;
+        p->osc2_type = 3;
+        p->osc2_semitones = 19.068;
+        p->osc2_mix = 0.3;
+        p->amp_decay = 0.2;
+        p->amp_sustain = 0.7;
+        p->amp_release = 0.03;
+        p->filter_decay = 0.08;
+        p->filter_sustain = 0.3;
+        p->filter_release = 0.03;
+        p->filter_cutoff = 0.4;
+        p->filter_mod_amount = 0.4;
+        p->randomize_phase = 1;
+    }
+    // Reed organ
+    else if (idx == 151)
+    {
+        p->osc1_type = 3;
+        p->osc1_semitones = -0.048;
+        p->osc1_mix = 1;
+        p->osc2_type = 3;
+        p->osc2_semitones = 12.048;
+        p->osc2_mix = 0.5;
+        p->amp_sustain = 1;
+        p->amp_release = 0.04;
+        p->filter_sustain = 1;
+        p->filter_cutoff = 0.35;
+        p->filter_resonance = 0.1;
+        p->randomize_phase = 1;
+    }
+    // Pipe organ
+    else if (idx == 152)
+    {
+        p->osc1_type = 1;
+        p->osc1_semitones = -12.048;
+        p->osc1_mix = 1;
+        p->osc2_type = 3;
+        p->osc2_semitones = 0.048;
+        p->osc2_mix = 0.6;
+        p->amp_attack = 0.05;
+        p->amp_sustain = 1;
+        p->amp_release = 0.15;
+        p->filter_sustain = 1;
+        p->filter_cutoff = 0.5;
+        p->randomize_phase = 1;
+    }
+    // Synth brass
+    else if (idx == 153)
+    {
+        p->osc1_type = 2;
+        p->osc1_mix = 1;
+        p->osc2_type = 2;
+        p->osc2_semitones = 0.08;
+        p->osc2_mix = 1;
+        p->amp_attack = 0.02;
+        p->amp_decay = 0.3;
+        p->amp_sustain = 0.7;
+        p->amp_release = 0.1;
+        p->filter_attack = 0.08;
+        p->filter_decay = 0.2;
+        p->filter_sustain = 0.4;
+        p->filter_release = 0.1;
+        p->filter_cutoff = 0.15;
+        p->filter_resonance = 0.1;
+        p->filter_mod_amount = 0.5;
+        p->randomize_phase = 1;
+    }
+    // Soft brass
+    else if (idx == 154)
+    {
+        p->osc1_type = 2;
+        p->osc1_mix = 1;
+        p->osc2_type = 3;
+        p->osc2_semitones = -12;
+        p->osc2_mix = 0.3;
+        p->amp_attack = 0.06;
+        p->amp_decay = 0.3;
+        p->amp_sustain = 0.8;
+        p->amp_release = 0.12;
+        p->filter_attack = 0.15;
+        p->filter_decay = 0.3;
+        p->filter_sustain = 0.5;
+        p->filter_release = 0.12;
+        p->filter_cutoff = 0.1;
+        p->filter_mod_amount = 0.45;
+        p->randomize_phase = 1;
+    }
+    // Brass stab
+    else if (idx == 155)
+    {
+        p->osc1_type = 2;
+        p->osc1_mix = 1;
+        p->osc2_type = 2;
+        p->osc2_semitones = 0.1;
+        p->osc2_mix = 1;
+        p->amp_decay = 0.15;
+        p->amp_sustain = 0.2;
+        p->amp_release = 0.05;
+        p->filter_decay = 0.1;
+        p->filter_sustain = 0.1;
+        p->filter_release = 0.05;
+        p->filter_cutoff = 0.2;
+        p->filter_mod_amount = 0.6;
+        p->randomize_phase = 1;
+        p->distortion = 0.1;
+    }
+    // FM horn
+    else if (idx == 156)
+    {
+        p->osc1_type = 2;
+        p->osc1_mix = 1;
+        p->osc2_mix = 0.3;
+        p->amp_attack = 0.04;
+        p->amp_decay = 0.3;
+        p->amp_sustain = 0.8;
+        p->amp_release = 0.1;
+        p->filter_attack = 0.08;
+        p->filter_decay = 0.3;
+        p->filter_sustain = 0.5;
+        p->filter_release = 0.1;
+        p->filter_cutoff = 0.3;
+        p->filter_mod_amount = 0.4;
+        p->osc2_to_osc1_fm = 1;
+    }
+    // Muted trumpet
+    else if (idx == 157)
+    {
+        p->osc1_type = 3;
+        p->osc1_mix = 1;
+        p->osc2_type = 2;
+        p->osc2_semitones = 12;
+        p->osc2_mix = 0.2;
+        p->amp_attack = 0.03;
+        p->amp_decay = 0.3;
+        p->amp_sustain = 0.7;
+        p->amp_release = 0.08;
+        p->filter_attack = 0.05;
+        p->filter_decay = 0.2;
+        p->filter_sustain = 0.3;
+        p->filter_release = 0.08;
+        p->filter_cutoff = 0.2;
+        p->filter_resonance = 0.4;
+        p->filter_mod_amount = 0.35;
+        p->randomize_phase = 1;
+        p->distortion = 0.05;
+    }
     // Bongo
-    else if (idx == 87)
+    else if (idx == 158)
     {
         p->osc1_type = 1;
         p->osc1_mix = 1;
@@ -1660,7 +2946,7 @@ void get_preset(SynthParams *p, int idx)
         p->env_to_pitch = 1;
     }
     // Cabasa
-    else if (idx == 88)
+    else if (idx == 159)
     {
         p->osc1_type = 4;
         p->osc1_semitones = -15.853344;
@@ -1677,7 +2963,7 @@ void get_preset(SynthParams *p, int idx)
         p->noise_amount = 0.293573;
     }
     // Percussion
-    else if (idx == 89)
+    else if (idx == 160)
     {
         p->osc1_type = 3;
         p->osc1_semitones = -1.982016;
@@ -1700,7 +2986,7 @@ void get_preset(SynthParams *p, int idx)
         p->noise_amount = 0.394489;
     }
     // Sine click
-    else if (idx == 90)
+    else if (idx == 161)
     {
         p->osc1_mix = 1;
         p->osc2_semitones = 0.055056;
@@ -1713,7 +2999,7 @@ void get_preset(SynthParams *p, int idx)
         p->noise_amount = 0.075;
     }
     // Noise thump
-    else if (idx == 91)
+    else if (idx == 162)
     {
         p->osc1_semitones = 24;
         p->osc2_semitones = -24;
@@ -1728,7 +3014,7 @@ void get_preset(SynthParams *p, int idx)
         p->noise_amount = 0.169722;
     }
     // Tom toms
-    else if (idx == 92)
+    else if (idx == 163)
     {
         p->osc1_type = 4;
         p->osc1_semitones = -14.134848;
@@ -1751,7 +3037,7 @@ void get_preset(SynthParams *p, int idx)
         p->note_offset = -45;
     }
     // Kick snare pitch hit
-    else if (idx == 93)
+    else if (idx == 164)
     {
         p->osc1_type = 4;
         p->osc1_mix = 0.738837;
@@ -1767,10 +3053,10 @@ void get_preset(SynthParams *p, int idx)
         p->env_to_pitch = 1;
         p->wt2_slot = 3;
         p->wt_oneshot = 1;
-        p->note_offset = -36;
+        p->note_offset = -24;
     }
     // Distorted FM perc
-    else if (idx == 94)
+    else if (idx == 165)
     {
         p->osc1_type = 4;
         p->osc1_semitones = -1.982016;
@@ -1792,7 +3078,7 @@ void get_preset(SynthParams *p, int idx)
         p->wt1_slot = 3;
     }
     // Kick 1
-    else if (idx == 95)
+    else if (idx == 166)
     {
         p->osc1_type = 4;
         p->osc1_semitones = -15.853344;
@@ -1809,10 +3095,9 @@ void get_preset(SynthParams *p, int idx)
         p->filter_cutoff = 1;
         p->distortion = 0.000573;
         p->wt_oneshot = 1;
-        p->note_offset = -36;
     }
     // Kick 2
-    else if (idx == 96)
+    else if (idx == 167)
     {
         p->osc1_type = 4;
         p->osc1_semitones = -17.1744;
@@ -1830,10 +3115,9 @@ void get_preset(SynthParams *p, int idx)
         p->filter_mod_amount = 1;
         p->noise_amount = 0.002294;
         p->wt_oneshot = 1;
-        p->note_offset = -36;
     }
     // Kick 3
-    else if (idx == 97)
+    else if (idx == 168)
     {
         p->osc1_type = 4;
         p->osc1_semitones = -13.788768;
@@ -1850,10 +3134,9 @@ void get_preset(SynthParams *p, int idx)
         p->filter_mod_amount = 0.678889;
         p->distortion = 0.009174;
         p->wt_oneshot = 1;
-        p->note_offset = -36;
     }
     // Kick 4
-    else if (idx == 98)
+    else if (idx == 169)
     {
         p->osc1_type = 4;
         p->osc1_semitones = -9.027744;
@@ -1867,10 +3150,9 @@ void get_preset(SynthParams *p, int idx)
         p->filter_mod_amount = 0.282106;
         p->noise_amount = 0.178896;
         p->wt_oneshot = 1;
-        p->note_offset = -36;
     }
     // Kick 5
-    else if (idx == 99)
+    else if (idx == 170)
     {
         p->osc1_type = 4;
         p->osc1_semitones = -14.531904;
@@ -1886,10 +3168,9 @@ void get_preset(SynthParams *p, int idx)
         p->env_to_pitch = 1;
         p->noise_amount = 0.018349;
         p->wt_oneshot = 1;
-        p->note_offset = -36;
     }
     // Kick 6
-    else if (idx == 100)
+    else if (idx == 171)
     {
         p->osc1_type = 4;
         p->osc1_semitones = -24;
@@ -1901,27 +3182,9 @@ void get_preset(SynthParams *p, int idx)
         p->filter_cutoff = 0.649088;
         p->distortion = 0.011468;
         p->wt_oneshot = 1;
-        p->note_offset = -36;
-    }
-    // Kick 7
-    else if (idx == 101)
-    {
-        p->osc1_type = 4;
-        p->osc1_semitones = -12.990624;
-        p->osc1_mix = 1;
-        p->osc2_type = 4;
-        p->osc2_semitones = -6.275136;
-        p->osc2_mix = 1;
-        p->amp_sustain = 1;
-        p->filter_decay = 0.2;
-        p->filter_sustain = 0.5;
-        p->filter_cutoff = 0.782114;
-        p->filter_mod_amount = 0.603217;
-        p->wt_oneshot = 1;
-        p->note_offset = -36;
     }
     // WT kick short
-    else if (idx == 102)
+    else if (idx == 172)
     {
         p->osc1_type = 4;
         p->osc1_semitones = -24;
@@ -1937,7 +3200,7 @@ void get_preset(SynthParams *p, int idx)
         p->note_offset = -51;
     }
     // WT kick 2
-    else if (idx == 103)
+    else if (idx == 173)
     {
         p->osc1_type = 4;
         p->osc1_semitones = -15.999984;
@@ -1954,7 +3217,7 @@ void get_preset(SynthParams *p, int idx)
         p->note_offset = -64;
     }
     // Sine kick
-    else if (idx == 104)
+    else if (idx == 174)
     {
         p->osc1_semitones = -24;
         p->osc1_mix = 1;
@@ -1968,57 +3231,8 @@ void get_preset(SynthParams *p, int idx)
         p->wt_oneshot = 1;
         p->note_offset = 4;
     }
-    // Snare 1
-    else if (idx == 105)
-    {
-        p->osc1_type = 4;
-        p->osc1_semitones = -15.853344;
-        p->osc1_mix = 0.222474;
-        p->osc2_type = 4;
-        p->osc2_semitones = -10.89888;
-        p->amp_decay = 0.080274;
-        p->amp_sustain = 0.096344;
-        p->amp_release = 0.09679;
-        p->filter_decay = 0.2;
-        p->filter_release = 0.105503;
-        p->filter_cutoff = 0.740829;
-        p->distortion = 0.254583;
-        p->noise_amount = 1;
-    }
-    // Snare 2
-    else if (idx == 106)
-    {
-        p->amp_decay = 0.2;
-        p->amp_release = 0.060094;
-        p->filter_decay = 0.078442;
-        p->filter_sustain = 0.5;
-        p->filter_release = 0.034864;
-        p->filter_cutoff = 0.727069;
-        p->filter_resonance = 0.064219;
-        p->filter_mod_amount = 1;
-        p->distortion = 0.325683;
-        p->noise_amount = 0.788979;
-    }
-    // Snare 3
-    else if (idx == 107)
-    {
-        p->osc1_type = 4;
-        p->osc1_semitones = 2.724816;
-        p->osc2_type = 4;
-        p->osc2_semitones = -20.146512;
-        p->amp_decay = 0.222935;
-        p->amp_sustain = 1;
-        p->amp_release = 0.027985;
-        p->filter_decay = 0.188071;
-        p->filter_sustain = 0.399092;
-        p->filter_release = 0.107797;
-        p->filter_cutoff = 0.275227;
-        p->filter_mod_amount = 0.678889;
-        p->distortion = 0.009174;
-        p->noise_amount = 1;
-    }
     // Snare 4
-    else if (idx == 108)
+    else if (idx == 175)
     {
         p->osc1_type = 4;
         p->osc1_semitones = -24;
@@ -2039,7 +3253,7 @@ void get_preset(SynthParams *p, int idx)
         p->noise_amount = 0.571093;
     }
     // Snare 5
-    else if (idx == 109)
+    else if (idx == 176)
     {
         p->osc1_type = 4;
         p->osc1_semitones = -24;
@@ -2056,34 +3270,8 @@ void get_preset(SynthParams *p, int idx)
         p->distortion = 0.075687;
         p->noise_amount = 0.708706;
     }
-    // Snare 6
-    else if (idx == 110)
-    {
-        p->osc1_type = 4;
-        p->osc2_semitones = -12;
-        p->amp_sustain = 1;
-        p->amp_release = 0.0711;
-        p->filter_decay = 0.052752;
-        p->filter_release = 0.027522;
-        p->filter_cutoff = 0.364688;
-        p->filter_mod_amount = 0.520635;
-        p->distortion = 0.011468;
-        p->noise_amount = 1;
-    }
-    // Snare 7
-    else if (idx == 111)
-    {
-        p->osc1_semitones = 24;
-        p->osc2_semitones = -24;
-        p->amp_decay = 0.036696;
-        p->amp_sustain = 0.091742;
-        p->filter_decay = 0.061925;
-        p->filter_cutoff = 0.75687;
-        p->filter_mod_amount = 0.699532;
-        p->noise_amount = 1;
-    }
     // Snare (wavetable)
-    else if (idx == 112)
+    else if (idx == 177)
     {
         p->osc1_type = 4;
         p->osc1_semitones = -24;
@@ -2100,26 +3288,8 @@ void get_preset(SynthParams *p, int idx)
         p->wt_oneshot = 1;
         p->note_offset = -38;
     }
-    // Snappy snare
-    else if (idx == 113)
-    {
-        p->osc1_type = 4;
-        p->osc1_semitones = -24;
-        p->osc1_mix = 0.738837;
-        p->amp_decay = 0.265056;
-        p->amp_release = 0.005734;
-        p->filter_decay = 0.3992;
-        p->filter_sustain = 0.5;
-        p->filter_cutoff = 0.770294;
-        p->filter_mod_amount = 0.302498;
-        p->distortion = 0.010097;
-        p->noise_amount = 0.131621;
-        p->wt1_slot = 3;
-        p->wt_oneshot = 1;
-        p->note_offset = -13;
-    }
     // Noisy snare
-    else if (idx == 114)
+    else if (idx == 178)
     {
         p->osc1_type = 4;
         p->osc1_semitones = -13.886448;
@@ -2141,7 +3311,7 @@ void get_preset(SynthParams *p, int idx)
         p->note_offset = -48;
     }
     // WT snare long
-    else if (idx == 115)
+    else if (idx == 179)
     {
         p->osc1_type = 4;
         p->osc1_semitones = -12.000192;
@@ -2158,190 +3328,8 @@ void get_preset(SynthParams *p, int idx)
         p->wt_oneshot = 1;
         p->note_offset = -50;
     }
-    // Noisy WT snare
-    else if (idx == 116)
-    {
-        p->osc1_type = 4;
-        p->osc1_semitones = -12.3456;
-        p->osc1_mix = 0.653421;
-        p->osc2_type = 4;
-        p->osc2_semitones = -5.378928;
-        p->osc2_mix = 0.872367;
-        p->amp_decay = 0.036696;
-        p->filter_decay = 0.061925;
-        p->filter_cutoff = 0.468789;
-        p->filter_resonance = 0.119243;
-        p->filter_mod_amount = 0.699532;
-        p->distortion = 0.287479;
-        p->noise_amount = 0.361199;
-        p->wt1_slot = 3;
-        p->wt2_slot = 3;
-        p->wt_oneshot = 1;
-        p->note_offset = -64;
-    }
-    // Pitch-bent WT snare
-    else if (idx == 117)
-    {
-        p->osc1_type = 4;
-        p->osc1_semitones = -15.853344;
-        p->osc1_mix = 0.972278;
-        p->osc2_type = 4;
-        p->osc2_semitones = -10.89888;
-        p->osc2_mix = 0.806771;
-        p->amp_decay = 0.053831;
-        p->filter_decay = 0.050261;
-        p->filter_cutoff = 0.793391;
-        p->distortion = 0.254583;
-        p->env_to_pitch = 1;
-        p->noise_amount = 0.294476;
-        p->wt1_slot = 3;
-        p->wt2_slot = 3;
-        p->wt_oneshot = 1;
-        p->note_offset = -50;
-    }
-    // WT noise snare
-    else if (idx == 118)
-    {
-        p->osc1_type = 4;
-        p->osc1_semitones = -16.29096;
-        p->osc1_mix = 0.569629;
-        p->osc2_type = 4;
-        p->osc2_semitones = -7.43472;
-        p->osc2_mix = 0.777207;
-        p->amp_decay = 0.222935;
-        p->amp_sustain = 1;
-        p->amp_release = 0.027985;
-        p->filter_decay = 0.188071;
-        p->filter_sustain = 0.399092;
-        p->filter_release = 0.107797;
-        p->filter_cutoff = 0.275227;
-        p->filter_mod_amount = 0.678889;
-        p->distortion = 0.009174;
-        p->noise_amount = 1;
-        p->wt1_slot = 3;
-        p->wt2_slot = 3;
-        p->wt_oneshot = 1;
-        p->note_offset = -61;
-    }
-    // WT noise snare 2
-    else if (idx == 119)
-    {
-        p->osc1_type = 4;
-        p->osc1_semitones = -8.59848;
-        p->osc1_mix = 0.798288;
-        p->osc2_semitones = -24;
-        p->amp_decay = 0.036696;
-        p->filter_decay = 0.061925;
-        p->filter_cutoff = 0.75687;
-        p->filter_mod_amount = 0.699532;
-        p->noise_amount = 1;
-        p->wt1_slot = 3;
-        p->wt_oneshot = 1;
-        p->note_offset = -56;
-    }
-    // WT snare 3
-    else if (idx == 120)
-    {
-        p->osc1_type = 4;
-        p->osc1_semitones = -24;
-        p->osc1_mix = 1;
-        p->osc2_type = 4;
-        p->osc2_semitones = -12;
-        p->osc2_mix = 0.477744;
-        p->amp_decay = 0.286369;
-        p->amp_release = 0.005734;
-        p->filter_decay = 0.2;
-        p->filter_sustain = 0.5;
-        p->filter_cutoff = 1;
-        p->wt1_slot = 3;
-        p->wt2_slot = 3;
-        p->wt_oneshot = 1;
-        p->note_offset = -38;
-    }
-    // FM WT snare
-    else if (idx == 121)
-    {
-        p->osc1_type = 4;
-        p->osc1_semitones = -24;
-        p->osc1_mix = 1;
-        p->osc2_semitones = -0.084192;
-        p->osc2_mix = 0.130127;
-        p->amp_decay = 0.023482;
-        p->filter_attack = 0.006061;
-        p->filter_decay = 0.018145;
-        p->filter_sustain = 0.068278;
-        p->filter_cutoff = 0.563343;
-        p->filter_resonance = 0.47885;
-        p->filter_mod_amount = 0.688541;
-        p->randomize_phase = 1;
-        p->noise_amount = 0.114681;
-        p->osc2_to_osc1_fm = 1;
-        p->wt1_slot = 3;
-        p->wt2_slot = 3;
-        p->wt_oneshot = 1;
-        p->note_offset = -44;
-    }
-    // WT snare 4
-    else if (idx == 122)
-    {
-        p->osc1_type = 4;
-        p->osc1_semitones = -24;
-        p->osc1_mix = 1;
-        p->osc2_type = 4;
-        p->osc2_semitones = -17.889648;
-        p->amp_decay = 0.078441;
-        p->amp_sustain = 1;
-        p->amp_release = 0.041746;
-        p->filter_release = 0.009174;
-        p->filter_cutoff = 0.561934;
-        p->filter_resonance = 0.314231;
-        p->filter_mod_amount = 0.7867;
-        p->distortion = 0.075687;
-        p->noise_amount = 0.435726;
-        p->wt1_slot = 3;
-        p->wt_oneshot = 1;
-        p->note_offset = -19;
-    }
-    // Hihat 1
-    else if (idx == 123)
-    {
-        p->osc1_type = 4;
-        p->osc1_semitones = -15.853344;
-        p->osc1_mix = 0.222474;
-        p->osc2_type = 4;
-        p->osc2_semitones = -10.89888;
-        p->amp_decay = 0.094035;
-        p->amp_sustain = 0.305057;
-        p->amp_release = 0.034864;
-        p->filter_decay = 0.2;
-        p->filter_release = 0.032109;
-        p->filter_cutoff = 0.82569;
-        p->filter_resonance = 0.564212;
-        p->distortion = 0.254583;
-        p->noise_amount = 1;
-    }
-    // Hihat 2
-    else if (idx == 124)
-    {
-        p->osc1_type = 4;
-        p->osc1_semitones = 16.265856;
-        p->osc1_mix = 0.827985;
-        p->osc2_type = 4;
-        p->osc2_semitones = -20.146512;
-        p->amp_decay = 0.222935;
-        p->amp_sustain = 1;
-        p->amp_release = 0.027985;
-        p->filter_decay = 0.188071;
-        p->filter_sustain = 0.399092;
-        p->filter_release = 0.107797;
-        p->filter_cutoff = 0.415133;
-        p->filter_resonance = 0.525222;
-        p->filter_mod_amount = 0.678889;
-        p->distortion = 0.009174;
-        p->noise_amount = 1;
-    }
     // Hihat 3
-    else if (idx == 125)
+    else if (idx == 180)
     {
         p->amp_decay = 0.022935;
         p->amp_sustain = 0.199538;
@@ -2353,7 +3341,7 @@ void get_preset(SynthParams *p, int idx)
         p->noise_amount = 0.254583;
     }
     // Hihat 4
-    else if (idx == 126)
+    else if (idx == 181)
     {
         p->osc1_type = 4;
         p->osc1_semitones = -3.413184;
@@ -2370,7 +3358,7 @@ void get_preset(SynthParams *p, int idx)
         p->noise_amount = 0.236236;
     }
     // Hihat 5
-    else if (idx == 127)
+    else if (idx == 182)
     {
         p->osc1_type = 4;
         p->osc1_mix = 1;
@@ -2383,58 +3371,8 @@ void get_preset(SynthParams *p, int idx)
         p->distortion = 0.011468;
         p->noise_amount = 1;
     }
-    // Hihat 6
-    else if (idx == 128)
-    {
-        p->osc2_semitones = 24;
-        p->amp_attack = 0.002293;
-        p->amp_sustain = 1;
-        p->amp_release = 0.03085;
-        p->filter_decay = 0.034403;
-        p->filter_sustain = 0.49542;
-        p->filter_release = 0.085322;
-        p->filter_cutoff = 0.635326;
-        p->filter_resonance = 0.493112;
-        p->filter_mod_amount = 0.364674;
-        p->noise_amount = 1;
-    }
-    // Resonant hat
-    else if (idx == 129)
-    {
-        p->osc1_type = 4;
-        p->osc1_semitones = 23.28;
-        p->osc1_mix = 0.4;
-        p->osc2_type = 4;
-        p->osc2_semitones = 24;
-        p->osc2_mix = 0.2;
-        p->amp_decay = 0.022935;
-        p->amp_sustain = 0.199538;
-        p->filter_decay = 0.138074;
-        p->filter_sustain = 0.146794;
-        p->filter_cutoff = 0.454137;
-        p->filter_resonance = 0.805495;
-        p->filter_mod_amount = 0.32339;
-        p->noise_amount = 0.194583;
-    }
-    // Noise open hat
-    else if (idx == 130)
-    {
-        p->osc1_type = 4;
-        p->osc1_semitones = 8.36688;
-        p->osc1_mix = 1;
-        p->osc2_type = 4;
-        p->osc2_semitones = 0.219984;
-        p->osc2_mix = 1;
-        p->amp_sustain = 1;
-        p->amp_release = 0.045872;
-        p->filter_sustain = 0.5;
-        p->filter_cutoff = 0.649088;
-        p->filter_resonance = 0.442654;
-        p->distortion = 0.011468;
-        p->noise_amount = 1;
-    }
     // Closed hat (wavetable)
-    else if (idx == 131)
+    else if (idx == 183)
     {
         p->osc1_type = 4;
         p->osc1_semitones = -24;
@@ -2449,30 +3387,8 @@ void get_preset(SynthParams *p, int idx)
         p->wt_oneshot = 1;
         p->note_offset = -49;
     }
-    // Noisy crash
-    else if (idx == 132)
-    {
-        p->osc1_type = 4;
-        p->osc1_semitones = -24;
-        p->osc1_mix = 1;
-        p->osc2_type = 4;
-        p->osc2_semitones = -21.646128;
-        p->osc2_mix = 0.998722;
-        p->amp_decay = 0.229361;
-        p->filter_decay = 0.201712;
-        p->filter_sustain = 0.110166;
-        p->filter_cutoff = 0.497208;
-        p->filter_resonance = 0.149024;
-        p->filter_mod_amount = 0.522976;
-        p->distortion = 0.059057;
-        p->noise_amount = 0.319207;
-        p->wt1_slot = 4;
-        p->wt2_slot = 4;
-        p->wt_oneshot = 1;
-        p->note_offset = -64;
-    }
     // Splash cymbal
-    else if (idx == 133)
+    else if (idx == 184)
     {
         p->osc1_type = 4;
         p->osc1_semitones = -24;
@@ -2492,111 +3408,8 @@ void get_preset(SynthParams *p, int idx)
         p->wt_oneshot = 1;
         p->note_offset = -64;
     }
-    // Space age crash
-    else if (idx == 134)
-    {
-        p->osc1_type = 4;
-        p->osc1_semitones = -24;
-        p->osc1_mix = 1;
-        p->osc2_type = 4;
-        p->osc2_semitones = -10.01064;
-        p->osc2_mix = 1;
-        p->amp_decay = 0.144411;
-        p->filter_decay = 0.132732;
-        p->filter_cutoff = 0.080746;
-        p->filter_resonance = 0.645516;
-        p->filter_mod_amount = 1;
-        p->noise_amount = 0.661732;
-        p->wt1_slot = 3;
-        p->wt2_slot = 4;
-        p->wt_oneshot = 1;
-        p->note_offset = -64;
-    }
-    // Short hat (wavetable)
-    else if (idx == 135)
-    {
-        p->osc1_type = 4;
-        p->osc1_semitones = -15.999984;
-        p->osc1_mix = 1;
-        p->osc2_type = 2;
-        p->osc2_semitones = -12.110256;
-        p->amp_decay = 0.099776;
-        p->filter_decay = 0.080735;
-        p->filter_release = 0.108258;
-        p->filter_cutoff = 0.574012;
-        p->filter_resonance = 0.581523;
-        p->filter_mod_amount = 0.408266;
-        p->distortion = 0.006527;
-        p->noise_amount = 0.142102;
-        p->wt1_slot = 4;
-        p->wt_oneshot = 1;
-        p->note_offset = -52;
-    }
-    // Low WT hihat
-    else if (idx == 136)
-    {
-        p->osc1_type = 4;
-        p->osc1_semitones = -18.59928;
-        p->osc1_mix = 0.827985;
-        p->osc2_type = 4;
-        p->osc2_semitones = -0.373632;
-        p->osc2_mix = 0.696338;
-        p->amp_decay = 0.222935;
-        p->amp_sustain = 1;
-        p->amp_release = 0.027985;
-        p->filter_decay = 0.188071;
-        p->filter_sustain = 0.399092;
-        p->filter_release = 0.107797;
-        p->filter_cutoff = 0.415133;
-        p->filter_resonance = 0.525222;
-        p->filter_mod_amount = 0.678889;
-        p->distortion = 0.009174;
-        p->wt1_slot = 4;
-        p->wt2_slot = 4;
-        p->wt_oneshot = 1;
-        p->note_offset = -64;
-    }
-    // WT metallic hat
-    else if (idx == 137)
-    {
-        p->osc1_type = 4;
-        p->osc1_semitones = 16.265856;
-        p->osc1_mix = 0.827985;
-        p->osc2_type = 4;
-        p->osc2_semitones = -20.146512;
-        p->osc2_mix = 0.734944;
-        p->amp_decay = 0.222935;
-        p->amp_sustain = 1;
-        p->amp_release = 0.027985;
-        p->filter_decay = 0.188071;
-        p->filter_sustain = 0.399092;
-        p->filter_release = 0.107797;
-        p->filter_cutoff = 0.415133;
-        p->filter_resonance = 0.525222;
-        p->filter_mod_amount = 0.678889;
-        p->distortion = 0.009174;
-        p->noise_amount = 0.124778;
-        p->wt1_slot = 4;
-        p->wt2_slot = 4;
-    }
-    // WT closed hat
-    else if (idx == 138)
-    {
-        p->osc1_type = 4;
-        p->osc1_mix = 0.37782;
-        p->amp_decay = 0.098389;
-        p->filter_decay = 0.062694;
-        p->filter_sustain = 0.143184;
-        p->filter_cutoff = 0.706816;
-        p->filter_resonance = 0.626096;
-        p->filter_mod_amount = 0.133919;
-        p->distortion = 0.023482;
-        p->noise_amount = 0.156569;
-        p->wt1_slot = 4;
-        p->note_offset = -10;
-    }
     // Explosion
-    else if (idx == 139)
+    else if (idx == 185)
     {
         p->osc1_type = 4;
         p->osc1_semitones = -24;
@@ -2615,7 +3428,7 @@ void get_preset(SynthParams *p, int idx)
         p->noise_amount = 0.717894;
     }
     // Noise sweep
-    else if (idx == 140)
+    else if (idx == 186)
     {
         p->osc1_semitones = 24;
         p->osc2_semitones = -24;
@@ -2626,7 +3439,7 @@ void get_preset(SynthParams *p, int idx)
         p->noise_amount = 1;
     }
     // Noise swell
-    else if (idx == 141)
+    else if (idx == 187)
     {
         p->osc1_semitones = 24;
         p->osc2_semitones = -24;
