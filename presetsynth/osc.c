@@ -18,6 +18,7 @@ static float extra_filter_mod, extra_noise, gain, fm;
 #define NO_ATTACK 2
 #define ALWAYS_SUSTAIN 1
 static uint8_t amp_eg_mode, alt_waves;
+static uint8_t drum_mode, drum_mode_preset_window;
 
 void OSC_INIT(uint32_t platform, uint32_t api)
 {
@@ -111,7 +112,9 @@ void OSC_NOTEON(const user_osc_param_t *const params)
         rand_seeded = 1;
     }
     do_trigger = 1;
-    if (random_preset >= 0)
+    if (drum_mode)
+        preset_idx = (160 - drum_mode_preset_window) + ((params->pitch) >> 8) % 24;
+    else if (random_preset >= 0)
         preset_idx = (random_preset + (synth_random() & 0x3)) % N_PRESETS;
 }
 
@@ -129,23 +132,34 @@ void OSC_PARAM(uint16_t index, uint16_t value)
     {
         case USER_PARAM__Preset__idx:
             preset = value;
-            if (random_preset >= 0)
+            if (drum_mode)
+                drum_mode_preset_window = preset;
+            else if (random_preset >= 0)
                 random_preset = bank_offset + preset;
             else
                 preset_idx = bank_offset + preset;
             break;
         case USER_PARAM__Bank__idx:
-            if (value >= 2)
+            if (value == 4)
             {
-                value -= 2;
-                bank_offset = value * N_PRESETS_PER_BANK;
-                random_preset = bank_offset + preset;
+                drum_mode = 1;
+                drum_mode_preset_window = preset;
             }
             else
             {
-                bank_offset = value * N_PRESETS_PER_BANK;
-                preset_idx = bank_offset + preset;
-                random_preset = -1;
+                drum_mode = 0;
+                if (value >= 2)
+                {
+                    value -= 2;
+                    bank_offset = value * N_PRESETS_PER_BANK;
+                    random_preset = bank_offset + preset;
+                }
+                else
+                {
+                    bank_offset = value * N_PRESETS_PER_BANK;
+                    preset_idx = bank_offset + preset;
+                    random_preset = -1;
+                }
             }
             break;
         case USER_PARAM__Gain__idx:

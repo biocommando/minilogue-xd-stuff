@@ -46,6 +46,9 @@ modifications:
 	  starting from selected preset number and ranging to preset number + 3.
 	- 4 = Random mode: on each note on, picks a random preset from bank 2
 	  starting from selected preset number and ranging to preset number + 3.
+	- 5 = Drum mode: each key in a 2-octave range plays a different preset.
+	  The selected 24 presets can be adjusted with the preset number parameter.
+	  The preset number = 1 will select only drum sounds.
 - 3: Gain: applied on top of the default output gain
 - 4: Amp EG Mode:
 	- 1 = No amp envelope modification
