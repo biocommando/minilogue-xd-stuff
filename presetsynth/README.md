@@ -52,8 +52,8 @@ modifications:
 - 3: Gain: applied on top of the default output gain
 - 4: Amp EG Mode:
 	- 1 = No amp envelope modification
-	- 2 = Amp attack time is set to 0
-	- 3 = Amp sustain level is set to 1
+	- 2 = Amp sustain level is set to 1
+	- 3 = Amp attack time is set to 0
 	- 4 = Effects from both 2 & 3
 - 5: Waveform. Sets waveform for both oscillators
 	- 1 = Default from preset
