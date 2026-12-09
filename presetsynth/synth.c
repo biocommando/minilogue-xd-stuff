@@ -77,14 +77,10 @@ void SynthVoice_release(SynthVoice *sv)
 
 void SynthVoice_set_params(SynthVoice *sv, const SynthParams *params)
 {
-    //sv->osc1_base_freq = note_to_hz(modified_key + params->osc1_semitones);
     sv->osc1_semitones = params->osc1_semitones + params->note_offset;
     sv->osc2_semitones = params->osc2_semitones + params->note_offset;
-    //BasicOscillator_setFrequency(&sv->osc1, sv->osc1_base_freq);
     sv->osc1_type = params->osc1_type;
     sv->osc1_mix = params->osc1_mix;
-    //sv->osc2_base_freq = note_to_hz(modified_key + params->osc2_semitones);
-    //BasicOscillator_setFrequency(&sv->osc2, sv->osc2_base_freq);
     sv->osc2_type = params->osc2_type;
     sv->osc2_mix = params->osc2_mix;
 

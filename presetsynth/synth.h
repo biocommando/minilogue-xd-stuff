@@ -161,9 +161,7 @@ typedef struct
 void init_SynthVoice(SynthVoice *sv);
 
 /*
- * Progress synth voice state by one sample. Panned output is set to provided left and right
- * pointers. The delay_sample pointer will contain the sample sent to delay (as delay is mono)
- * which is the synth sample before panning.
+ * Progress synth voice state by one sample.
  */
 float SynthVoice_process(SynthVoice *sv, float flt_mod);
 
