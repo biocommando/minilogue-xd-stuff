@@ -3095,6 +3095,7 @@ void get_preset(SynthParams *p, int idx)
         p->filter_cutoff = 1;
         p->distortion = 0.000573;
         p->wt_oneshot = 1;
+        p->note_offset = -64;
     }
     // Kick 2
     else if (idx == 167)
@@ -3115,6 +3116,7 @@ void get_preset(SynthParams *p, int idx)
         p->filter_mod_amount = 1;
         p->noise_amount = 0.002294;
         p->wt_oneshot = 1;
+        p->note_offset = -64;
     }
     // Kick 3
     else if (idx == 168)
@@ -3134,6 +3136,7 @@ void get_preset(SynthParams *p, int idx)
         p->filter_mod_amount = 0.678889;
         p->distortion = 0.009174;
         p->wt_oneshot = 1;
+        p->note_offset = -64;
     }
     // Kick 4
     else if (idx == 169)
@@ -3150,6 +3153,7 @@ void get_preset(SynthParams *p, int idx)
         p->filter_mod_amount = 0.282106;
         p->noise_amount = 0.178896;
         p->wt_oneshot = 1;
+        p->note_offset = -64;
     }
     // Kick 5
     else if (idx == 170)
@@ -3168,6 +3172,7 @@ void get_preset(SynthParams *p, int idx)
         p->env_to_pitch = 1;
         p->noise_amount = 0.018349;
         p->wt_oneshot = 1;
+        p->note_offset = -64;
     }
     // Kick 6
     else if (idx == 171)
@@ -3182,6 +3187,7 @@ void get_preset(SynthParams *p, int idx)
         p->filter_cutoff = 0.649088;
         p->distortion = 0.011468;
         p->wt_oneshot = 1;
+        p->note_offset = -64;
     }
     // WT kick short
     else if (idx == 172)
