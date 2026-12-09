@@ -3231,65 +3231,83 @@ void get_preset(SynthParams *p, int idx)
         p->wt_oneshot = 1;
         p->note_offset = 4;
     }
-    // Snare 4
+    // Noisy WT snare
     else if (idx == 175)
     {
         p->osc1_type = 4;
-        p->osc1_semitones = -24;
-        p->osc1_mix = 0.077995;
+        p->osc1_semitones = -12.3456;
+        p->osc1_mix = 0.653421;
         p->osc2_type = 4;
-        p->osc2_semitones = -13.320864;
-        p->osc2_mix = 0.11928;
-        p->amp_decay = 0.197707;
-        p->amp_sustain = 1;
-        p->amp_release = 0.043577;
-        p->filter_decay = 0.211006;
-        p->filter_sustain = 1;
-        p->filter_release = 0.048627;
-        p->filter_cutoff = 0.245425;
-        p->filter_resonance = 0.080274;
-        p->filter_mod_amount = 0.577989;
-        p->distortion = 0.311921;
-        p->noise_amount = 0.571093;
+        p->osc2_semitones = -5.378928;
+        p->osc2_mix = 0.872367;
+        p->amp_decay = 0.036696;
+        p->filter_decay = 0.061925;
+        p->filter_cutoff = 0.468789;
+        p->filter_resonance = 0.119243;
+        p->filter_mod_amount = 0.699532;
+        p->distortion = 0.287479;
+        p->noise_amount = 0.361199;
+        p->wt1_slot = 3;
+        p->wt2_slot = 3;
+        p->wt_oneshot = 1;
+        p->note_offset = -64;
     }
-    // Snare 5
+    // WT noise snare 2
     else if (idx == 176)
     {
         p->osc1_type = 4;
+        p->osc1_semitones = -8.59848;
+        p->osc1_mix = 0.798288;
+        p->osc2_semitones = -24;
+        p->amp_decay = 0.036696;
+        p->filter_decay = 0.061925;
+        p->filter_cutoff = 0.75687;
+        p->filter_mod_amount = 0.699532;
+        p->noise_amount = 1;
+        p->wt1_slot = 3;
+        p->wt_oneshot = 1;
+        p->note_offset = -56;
+    }
+    // WT snare long
+    else if (idx == 177)
+    {
+        p->osc1_type = 4;
+        p->osc1_semitones = -12.000192;
+        p->osc1_mix = 1;
+        p->osc2_type = 2;
+        p->osc2_semitones = -12.110256;
+        p->amp_decay = 0.621242;
+        p->amp_sustain = 1;
+        p->filter_decay = 0.080735;
+        p->filter_release = 0.108258;
+        p->filter_cutoff = 1;
+        p->distortion = 0.023482;
+        p->wt1_slot = 3;
+        p->wt_oneshot = 1;
+        p->note_offset = -50;
+    }
+    // WT snare 4
+    else if (idx == 178)
+    {
+        p->osc1_type = 4;
         p->osc1_semitones = -24;
-        p->osc1_mix = 0.201832;
+        p->osc1_mix = 1;
         p->osc2_type = 4;
         p->osc2_semitones = -17.889648;
         p->amp_decay = 0.078441;
-        p->amp_sustain = 1;
         p->amp_release = 0.041746;
         p->filter_release = 0.009174;
         p->filter_cutoff = 0.561934;
         p->filter_resonance = 0.314231;
         p->filter_mod_amount = 0.7867;
         p->distortion = 0.075687;
-        p->noise_amount = 0.708706;
-    }
-    // Snare (wavetable)
-    else if (idx == 177)
-    {
-        p->osc1_type = 4;
-        p->osc1_semitones = -24;
-        p->osc1_mix = 0.738837;
-        p->amp_decay = 0.090533;
-        p->amp_release = 0.005734;
-        p->filter_decay = 0.2;
-        p->filter_sustain = 0.5;
-        p->filter_cutoff = 1;
-        p->filter_mod_amount = 1;
-        p->distortion = 0.068278;
-        p->noise_amount = 0.154198;
+        p->noise_amount = 0.435726;
         p->wt1_slot = 3;
         p->wt_oneshot = 1;
-        p->note_offset = -38;
+        p->note_offset = -19;
     }
     // Noisy snare
-    else if (idx == 178)
+    else if (idx == 179)
     {
         p->osc1_type = 4;
         p->osc1_semitones = -13.886448;
@@ -3310,24 +3328,6 @@ void get_preset(SynthParams *p, int idx)
         p->wt_oneshot = 1;
         p->note_offset = -48;
     }
-    // WT snare long
-    else if (idx == 179)
-    {
-        p->osc1_type = 4;
-        p->osc1_semitones = -12.000192;
-        p->osc1_mix = 1;
-        p->osc2_type = 2;
-        p->osc2_semitones = -12.110256;
-        p->amp_decay = 0.621242;
-        p->amp_sustain = 1;
-        p->filter_decay = 0.080735;
-        p->filter_release = 0.108258;
-        p->filter_cutoff = 1;
-        p->distortion = 0.023482;
-        p->wt1_slot = 3;
-        p->wt_oneshot = 1;
-        p->note_offset = -50;
-    }
     // Hihat 3
     else if (idx == 180)
     {
@@ -3340,36 +3340,45 @@ void get_preset(SynthParams *p, int idx)
         p->filter_mod_amount = 0.32339;
         p->noise_amount = 0.254583;
     }
-    // Hihat 4
+    // WT closed hat
     else if (idx == 181)
     {
         p->osc1_type = 4;
-        p->osc1_semitones = -3.413184;
-        p->osc1_mix = 0.11928;
-        p->osc2_type = 4;
-        p->osc2_semitones = -17.889648;
-        p->amp_decay = 0.023396;
-        p->amp_release = 0.041746;
-        p->filter_release = 0.009174;
-        p->filter_cutoff = 0.658262;
-        p->filter_resonance = 0.912846;
-        p->filter_mod_amount = 0.7867;
-        p->distortion = 0.075687;
-        p->noise_amount = 0.236236;
+        p->osc1_mix = 0.37782;
+        p->amp_decay = 0.098389;
+        p->filter_decay = 0.062694;
+        p->filter_sustain = 0.143184;
+        p->filter_cutoff = 0.706816;
+        p->filter_resonance = 0.626096;
+        p->filter_mod_amount = 0.133919;
+        p->distortion = 0.023482;
+        p->noise_amount = 0.156569;
+        p->wt1_slot = 4;
+        p->note_offset = -10;
     }
-    // Hihat 5
+    // Low WT hihat
     else if (idx == 182)
     {
         p->osc1_type = 4;
-        p->osc1_mix = 1;
-        p->osc2_semitones = -12;
+        p->osc1_semitones = -18.59928;
+        p->osc1_mix = 0.827985;
+        p->osc2_type = 4;
+        p->osc2_semitones = -0.373632;
+        p->osc2_mix = 0.696338;
+        p->amp_decay = 0.222935;
         p->amp_sustain = 1;
-        p->amp_release = 0.045872;
-        p->filter_sustain = 0.5;
-        p->filter_cutoff = 0.649088;
-        p->filter_resonance = 0.442654;
-        p->distortion = 0.011468;
-        p->noise_amount = 1;
+        p->amp_release = 0.027985;
+        p->filter_decay = 0.188071;
+        p->filter_sustain = 0.399092;
+        p->filter_release = 0.107797;
+        p->filter_cutoff = 0.415133;
+        p->filter_resonance = 0.525222;
+        p->filter_mod_amount = 0.678889;
+        p->distortion = 0.009174;
+        p->wt1_slot = 4;
+        p->wt2_slot = 4;
+        p->wt_oneshot = 1;
+        p->note_offset = -64;
     }
     // Closed hat (wavetable)
     else if (idx == 183)

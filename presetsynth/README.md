@@ -251,14 +251,14 @@ modifications:
 | 2 | 79 | kick | WT kick short |
 | 2 | 80 | kick | WT kick 2 |
 | 2 | 81 | kick | Sine kick |
-| 2 | 82 | snare | Snare 4 |
-| 2 | 83 | snare | Snare 5 |
-| 2 | 84 | snare | Snare (wavetable) |
-| 2 | 85 | snare | Noisy snare |
-| 2 | 86 | snare | WT snare long |
+| 2 | 82 | snare | Noisy WT snare |
+| 2 | 83 | snare | WT noise snare 2 |
+| 2 | 84 | snare | WT snare long |
+| 2 | 85 | snare | WT snare 4 |
+| 2 | 86 | snare | Noisy snare |
 | 2 | 87 | hihat | Hihat 3 |
-| 2 | 88 | hihat | Hihat 4 |
-| 2 | 89 | hihat | Hihat 5 |
+| 2 | 88 | hihat | WT closed hat |
+| 2 | 89 | hihat | Low WT hihat |
 | 2 | 90 | hihat | Closed hat (wavetable) |
 | 2 | 91 | hihat | Splash cymbal |
 | 2 | 92 | fx | Explosion |
