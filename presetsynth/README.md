@@ -237,7 +237,7 @@ modifications:
 | 2 | 65 | perc | Bongo |
 | 2 | 66 | perc | Cabasa |
 | 2 | 67 | perc | Percussion |
-| 2 | 68 | perc | Sine click |
+| 2 | 68 | perc | Sine click (drum mode first sample)|
 | 2 | 69 | perc | Noise thump |
 | 2 | 70 | perc | Tom toms |
 | 2 | 71 | perc | Kick snare pitch hit |
@@ -260,7 +260,7 @@ modifications:
 | 2 | 88 | hihat | WT closed hat |
 | 2 | 89 | hihat | Low WT hihat |
 | 2 | 90 | hihat | Closed hat (wavetable) |
-| 2 | 91 | hihat | Splash cymbal |
+| 2 | 91 | hihat | Splash cymbal (drum mode last sample)|
 | 2 | 92 | fx | Explosion |
 | 2 | 93 | fx | Noise sweep |
 | 2 | 94 | fx | Noise swell |
