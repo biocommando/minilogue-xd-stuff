@@ -32,10 +32,10 @@ modifications:
 
 #### Shape parameters
 - Shape:
-    * Additional filter modulation. Only opens up the filter. Only shape
-    LFO can bring the filter cutoff lower than what's saved in the preset.
+    * Additional filter modulation. Only either opens up or closes down
+    the filter, depending on the Modifiers parameter.
 - Shift + Shape:
-    * Additional noise mix (after synth engine)
+    * Echo time (retrigger with decaying amplitude) up to 1 second.
 
 #### User parameters
 - 1: Preset number
@@ -50,11 +50,12 @@ modifications:
 	  The selected 24 presets can be adjusted with the preset number parameter.
 	  The preset number = 1 will select only drum sounds.
 - 3: Gain: applied on top of the default output gain
-- 4: Amp EG Mode:
-	- 1 = No amp envelope modification
+- 4: Modifiers:
+	- 1 = No modifiers
 	- 2 = Amp sustain level is set to 1
 	- 3 = Amp attack time is set to 0
 	- 4 = Effects from both 2 & 3
+	- 5 = Shape knob effect is reversed
 - 5: Waveform. Sets waveform for both oscillators
 	- 1 = Default from preset
 	- 2 = Sine
