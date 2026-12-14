@@ -67,6 +67,8 @@ modifications:
 	- 8 = Piano
 	- 9 = Snare
 	- 10 = Vocal
+	- 11 = Athmo
+	- 12 = FM
 - 6: FM
 	- 0 = osc routing not touched
 	- 1-100 = rounds the osc1 tuning to closest semitone, enables
@@ -99,78 +101,85 @@ modifications:
 | 1 | 20 | bass | Octave sine bass |
 | 1 | 21 | bass | WT acid bass |
 | 1 | 22 | bass | Saw piano bass |
-| 1 | 23 | lead | Brassy |
-| 1 | 24 | lead | Bend lead |
-| 1 | 25 | lead | Bright synth lead |
-| 1 | 26 | lead | Bright synth lead 2 |
-| 1 | 27 | lead | Bright synth lead 3 |
-| 1 | 28 | lead | Distorted guitar |
-| 1 | 29 | lead | Distorted guitar lead |
-| 1 | 30 | lead | Elektrizity |
-| 1 | 31 | lead | Noisy lead |
-| 1 | 32 | lead | Supersaw |
-| 1 | 33 | lead | Supersaw 2 |
-| 1 | 34 | lead | Sweet lead |
-| 1 | 35 | lead | Cheesy lead |
-| 1 | 36 | lead | Brassy FM lead |
-| 1 | 37 | lead | Resonant tri lead |
-| 1 | 38 | lead | Distorted guitar (wavetable) |
-| 1 | 39 | lead | Dist. guitar (wavetable) |
-| 1 | 40 | lead | VHS lead |
-| 1 | 41 | lead | Vox lead |
-| 1 | 42 | lead | Power fifth WT guitar |
-| 1 | 43 | lead | FM WT guitar |
-| 1 | 44 | lead | WT power chord lead |
-| 1 | 45 | lead | Dark WT guitar |
-| 1 | 46 | lead | WT fifth pluck lead |
-| 1 | 47 | lead | Square lead 🤖 |
-| 1 | 48 | lead | FM saw lead 🤖 |
-| 1 | 49 | lead | Twelfth lead 🤖 |
-| 1 | 50 | lead | Flute 🤖 |
-| 1 | 51 | lead | Ocarina 🤖 |
-| 1 | 52 | lead | Chirp lead 🤖 |
-| 1 | 53 | lead | Reed lead 🤖 |
-| 1 | 54 | lead | Fifth lead 🤖 |
-| 1 | 55 | lead | Vox lead 2 🤖 |
-| 1 | 56 | lead | Clean guitar lead 🤖 |
-| 1 | 57 | lead | Soft sine lead 🤖 |
-| 1 | 58 | lead | Acid lead 🤖 |
-| 1 | 59 | lead | Octave square lead 🤖 |
-| 1 | 60 | lead | Bright FM lead 🤖 |
-| 1 | 61 | keys | Soft keys |
-| 1 | 62 | keys | Brassy keys |
-| 1 | 63 | keys | Bright keys |
-| 1 | 64 | keys | Cool keys |
-| 1 | 65 | keys | E-piano |
-| 1 | 66 | keys | Mellow keys |
-| 1 | 67 | keys | Piano |
-| 1 | 68 | keys | Rhodesy |
-| 1 | 69 | keys | Sine keys |
-| 1 | 70 | keys | Snappy keys |
-| 1 | 71 | keys | Snowflakes |
-| 1 | 72 | keys | Bell FM |
-| 1 | 73 | keys | FM pluck keys |
-| 1 | 74 | keys | FM sine keys |
-| 1 | 75 | keys | FM glass keys |
-| 1 | 76 | keys | Square octave keys |
-| 1 | 77 | keys | Dark FM e-piano |
-| 1 | 78 | keys | FM saw pluck |
-| 1 | 79 | keys | FM tri keys |
-| 1 | 80 | keys | Muted sine pluck |
-| 1 | 81 | keys | FM click keys |
-| 1 | 82 | keys | Piano (wavetable) |
-| 1 | 83 | keys | Bright piano (wavetable) |
-| 1 | 84 | keys | FM pluck |
-| 1 | 85 | keys | Vox pluck |
-| 1 | 86 | keys | WT piano keys |
-| 1 | 87 | keys | Piano guitar layer |
-| 1 | 88 | keys | Guitar saw pluck |
-| 1 | 89 | keys | Vox tri pluck |
-| 1 | 90 | keys | Piano snare layer |
-| 1 | 91 | keys | Tine EP 🤖 |
-| 1 | 92 | keys | Soft EP 🤖 |
-| 1 | 93 | keys | Wurly 🤖 |
-| 1 | 94 | keys | Clav 🤖 |
+| 1 | 23 | bass | FM punch bass 🤖 |
+| 1 | 24 | bass | FM wt sub bass 🤖 |
+| 1 | 25 | bass | Growl bass 🤖 |
+| 1 | 26 | bass | Athmo bass 🤖 |
+| 1 | 27 | lead | Brassy |
+| 1 | 28 | lead | Bend lead |
+| 1 | 29 | lead | Bright synth lead |
+| 1 | 30 | lead | Bright synth lead 2 |
+| 1 | 31 | lead | Bright synth lead 3 |
+| 1 | 32 | lead | Distorted guitar |
+| 1 | 33 | lead | Distorted guitar lead |
+| 1 | 34 | lead | Elektrizity |
+| 1 | 35 | lead | Noisy lead |
+| 1 | 36 | lead | Supersaw |
+| 1 | 37 | lead | Supersaw 2 |
+| 1 | 38 | lead | Sweet lead |
+| 1 | 39 | lead | Cheesy lead |
+| 1 | 40 | lead | Brassy FM lead |
+| 1 | 41 | lead | Resonant tri lead |
+| 1 | 42 | lead | Distorted guitar (wavetable) |
+| 1 | 43 | lead | Dist. guitar (wavetable) |
+| 1 | 44 | lead | VHS lead |
+| 1 | 45 | lead | Vox lead |
+| 1 | 46 | lead | Power fifth WT guitar |
+| 1 | 47 | lead | FM WT guitar |
+| 1 | 48 | lead | WT power chord lead |
+| 1 | 49 | lead | Dark WT guitar |
+| 1 | 50 | lead | WT fifth pluck lead |
+| 1 | 51 | lead | Square lead 🤖 |
+| 1 | 52 | lead | FM saw lead 🤖 |
+| 1 | 53 | lead | Twelfth lead 🤖 |
+| 1 | 54 | lead | Flute 🤖 |
+| 1 | 55 | lead | Ocarina 🤖 |
+| 1 | 56 | lead | Chirp lead 🤖 |
+| 1 | 57 | lead | Reed lead 🤖 |
+| 1 | 58 | lead | Fifth lead 🤖 |
+| 1 | 59 | lead | Vox lead 2 🤖 |
+| 1 | 60 | lead | Clean guitar lead 🤖 |
+| 1 | 61 | lead | Soft sine lead 🤖 |
+| 1 | 62 | lead | Acid lead 🤖 |
+| 1 | 63 | lead | Octave square lead 🤖 |
+| 1 | 64 | lead | Bright FM lead 🤖 |
+| 1 | 65 | lead | Airy lead 🤖 |
+| 1 | 66 | lead | FM wt lead 🤖 |
+| 1 | 67 | lead | Breathy lead 🤖 |
+| 1 | 68 | keys | Soft keys |
+| 1 | 69 | keys | Brassy keys |
+| 1 | 70 | keys | Bright keys |
+| 1 | 71 | keys | Cool keys |
+| 1 | 72 | keys | E-piano |
+| 1 | 73 | keys | Mellow keys |
+| 1 | 74 | keys | Piano |
+| 1 | 75 | keys | Rhodesy |
+| 1 | 76 | keys | Sine keys |
+| 1 | 77 | keys | Snappy keys |
+| 1 | 78 | keys | Snowflakes |
+| 1 | 79 | keys | Bell FM |
+| 1 | 80 | keys | FM pluck keys |
+| 1 | 81 | keys | FM sine keys |
+| 1 | 82 | keys | FM glass keys |
+| 1 | 83 | keys | Square octave keys |
+| 1 | 84 | keys | Dark FM e-piano |
+| 1 | 85 | keys | FM saw pluck |
+| 1 | 86 | keys | FM tri keys |
+| 1 | 87 | keys | Muted sine pluck |
+| 1 | 88 | keys | FM click keys |
+| 1 | 89 | keys | Piano (wavetable) |
+| 1 | 90 | keys | Bright piano (wavetable) |
+| 1 | 91 | keys | FM pluck |
+| 1 | 92 | keys | Vox pluck |
+| 1 | 93 | keys | WT piano keys |
+| 1 | 94 | keys | Piano guitar layer |
+| 1 | 95 | keys | Guitar saw pluck |
+| 1 | 96 | keys | Vox tri pluck |
+| 1 | 97 | keys | Piano snare layer |
+| 1 | 98 | keys | Tine EP 🤖 |
+| 1 | 99 | keys | Soft EP 🤖 |
+| 1 | 100 | keys | Wurly 🤖 |
+| 1 | 101 | keys | Clav 🤖 |
 | 2 | 1 | keys | Toy piano 🤖 |
 | 2 | 2 | keys | Piano layer 🤖 |
 | 2 | 3 | keys | Felt piano 🤖 |
@@ -193,77 +202,84 @@ modifications:
 | 2 | 20 | pluck | Bubble pluck 🤖 |
 | 2 | 21 | pluck | Fifth arp 🤖 |
 | 2 | 22 | pluck | Choir pluck 🤖 |
-| 2 | 23 | bell | Bell 2x 🤖 |
-| 2 | 24 | bell | Tubular bell 🤖 |
-| 2 | 25 | bell | Glockenspiel 🤖 |
-| 2 | 26 | bell | Celesta 🤖 |
-| 2 | 27 | bell | Vibraphone 🤖 |
-| 2 | 28 | bell | Crystal 🤖 |
-| 2 | 29 | bell | Gamelan 🤖 |
-| 2 | 30 | bell | Bell pad 🤖 |
-| 2 | 31 | bell | Chime 🤖 |
-| 2 | 32 | bell | Hand bell 🤖 |
-| 2 | 33 | pad | Brass pad |
-| 2 | 34 | pad | Dreamy pad |
-| 2 | 35 | pad | Mellow pad |
-| 2 | 36 | pad | Piano pad |
-| 2 | 37 | pad | Slow pad |
-| 2 | 38 | pad | Soft pad |
-| 2 | 39 | pad | Soft strings |
-| 2 | 40 | pad | Synth strings |
-| 2 | 41 | pad | Synth strings 2 |
-| 2 | 42 | pad | Dark pad |
-| 2 | 43 | pad | Dusty warm pad |
-| 2 | 44 | pad | Warm pad 🤖 |
-| 2 | 45 | pad | Choir pad 🤖 |
-| 2 | 46 | pad | Glass pad 🤖 |
-| 2 | 47 | pad | Hollow pad 🤖 |
-| 2 | 48 | pad | Soft piano pad 🤖 |
-| 2 | 49 | pad | Otherworld pad 🤖 |
-| 2 | 50 | pad | Swell strings 🤖 |
-| 2 | 51 | pad | Sweep pad 🤖 |
-| 2 | 52 | pad | Air pad 🤖 |
-| 2 | 53 | pad | Piano pad 2 🤖 |
-| 2 | 54 | pad | Dark drone 🤖 |
-| 2 | 55 | pad | Vox shimmer 🤖 |
-| 2 | 56 | organ | Drawbar organ 🤖 |
-| 2 | 57 | organ | Perc organ 🤖 |
-| 2 | 58 | organ | Reed organ 🤖 |
-| 2 | 59 | organ | Pipe organ 🤖 |
-| 2 | 60 | brass | Synth brass 🤖 |
-| 2 | 61 | brass | Soft brass 🤖 |
-| 2 | 62 | brass | Brass stab 🤖 |
-| 2 | 63 | brass | FM horn 🤖 |
-| 2 | 64 | brass | Muted trumpet 🤖 |
-| 2 | 65 | perc | Bongo |
-| 2 | 66 | perc | Cabasa |
-| 2 | 67 | perc | Percussion |
-| 2 | 68 | perc | Sine click (drum mode first sample)|
-| 2 | 69 | perc | Noise thump |
-| 2 | 70 | perc | Tom toms |
-| 2 | 71 | perc | Kick snare pitch hit |
-| 2 | 72 | perc | Distorted FM perc |
-| 2 | 73 | kick | Kick 1 |
-| 2 | 74 | kick | Kick 2 |
-| 2 | 75 | kick | Kick 3 |
-| 2 | 76 | kick | Kick 4 |
-| 2 | 77 | kick | Kick 5 |
-| 2 | 78 | kick | Kick 6 |
-| 2 | 79 | kick | WT kick short |
-| 2 | 80 | kick | WT kick 2 |
-| 2 | 81 | kick | Sine kick |
-| 2 | 82 | snare | Noisy WT snare |
-| 2 | 83 | snare | WT noise snare 2 |
-| 2 | 84 | snare | WT snare long |
-| 2 | 85 | snare | WT snare 4 |
-| 2 | 86 | snare | Noisy snare |
-| 2 | 87 | hihat | Hihat 3 |
-| 2 | 88 | hihat | WT closed hat |
-| 2 | 89 | hihat | Low WT hihat |
-| 2 | 90 | hihat | Closed hat (wavetable) |
-| 2 | 91 | hihat | Splash cymbal (drum mode last sample)|
-| 2 | 92 | fx | Explosion |
-| 2 | 93 | fx | Noise sweep |
-| 2 | 94 | fx | Noise swell |
+| 2 | 23 | pluck | FM wt pluck 🤖 |
+| 2 | 24 | bell | Bell 2x 🤖 |
+| 2 | 25 | bell | Tubular bell 🤖 |
+| 2 | 26 | bell | Glockenspiel 🤖 |
+| 2 | 27 | bell | Celesta 🤖 |
+| 2 | 28 | bell | Vibraphone 🤖 |
+| 2 | 29 | bell | Crystal 🤖 |
+| 2 | 30 | bell | Gamelan 🤖 |
+| 2 | 31 | bell | Bell pad 🤖 |
+| 2 | 32 | bell | Chime 🤖 |
+| 2 | 33 | bell | Hand bell 🤖 |
+| 2 | 34 | pad | Brass pad |
+| 2 | 35 | pad | Dreamy pad |
+| 2 | 36 | pad | Mellow pad |
+| 2 | 37 | pad | Piano pad |
+| 2 | 38 | pad | Slow pad |
+| 2 | 39 | pad | Soft pad |
+| 2 | 40 | pad | Soft strings |
+| 2 | 41 | pad | Synth strings |
+| 2 | 42 | pad | Synth strings 2 |
+| 2 | 43 | pad | Dark pad |
+| 2 | 44 | pad | Dusty warm pad |
+| 2 | 45 | pad | Warm pad 🤖 |
+| 2 | 46 | pad | Choir pad 🤖 |
+| 2 | 47 | pad | Glass pad 🤖 |
+| 2 | 48 | pad | Hollow pad 🤖 |
+| 2 | 49 | pad | Soft piano pad 🤖 |
+| 2 | 50 | pad | Otherworld pad 🤖 |
+| 2 | 51 | pad | Swell strings 🤖 |
+| 2 | 52 | pad | Sweep pad 🤖 |
+| 2 | 53 | pad | Air pad 🤖 |
+| 2 | 54 | pad | Piano pad 2 🤖 |
+| 2 | 55 | pad | Dark drone 🤖 |
+| 2 | 56 | pad | Vox shimmer 🤖 |
+| 2 | 57 | pad | Athmo pad 🤖 |
+| 2 | 58 | pad | Misty strings 🤖 |
+| 2 | 59 | pad | FM wt pad 🤖 |
+| 2 | 60 | pad | Athmo warm pad 🤖 |
+| 2 | 61 | pad | Athmo vox pad 🤖 |
+| 2 | 62 | organ | Drawbar organ 🤖 |
+| 2 | 63 | organ | Perc organ 🤖 |
+| 2 | 64 | organ | Reed organ 🤖 |
+| 2 | 65 | organ | Pipe organ 🤖 |
+| 2 | 66 | brass | Synth brass 🤖 |
+| 2 | 67 | brass | Soft brass 🤖 |
+| 2 | 68 | brass | Brass stab 🤖 |
+| 2 | 69 | brass | FM horn 🤖 |
+| 2 | 70 | brass | Muted trumpet 🤖 |
+| 2 | 71 | perc | FM wt tom 🤖 |
+| 2 | 72 | perc | Bongo |
+| 2 | 73 | perc | Cabasa |
+| 2 | 74 | perc | Percussion |
+| 2 | 75 | perc | Sine click (drum mode first note) |
+| 2 | 76 | perc | Noise thump |
+| 2 | 77 | perc | Tom toms |
+| 2 | 78 | perc | Kick snare pitch hit |
+| 2 | 79 | perc | Distorted FM perc |
+| 2 | 80 | kick | Kick 1 |
+| 2 | 81 | kick | Kick 2 |
+| 2 | 82 | kick | Kick 3 |
+| 2 | 83 | kick | Kick 4 |
+| 2 | 84 | kick | Kick 5 |
+| 2 | 85 | kick | Kick 6 |
+| 2 | 86 | kick | WT kick short |
+| 2 | 87 | kick | WT kick 2 |
+| 2 | 88 | kick | Sine kick |
+| 2 | 89 | snare | Noisy WT snare |
+| 2 | 90 | snare | WT noise snare 2 |
+| 2 | 91 | snare | WT snare long |
+| 2 | 92 | snare | WT snare 4 |
+| 2 | 93 | snare | Noisy snare |
+| 2 | 94 | hihat | Hihat 3 |
+| 2 | 95 | hihat | WT closed hat |
+| 2 | 96 | hihat | Low WT hihat |
+| 2 | 97 | hihat | Closed hat (wavetable) |
+| 2 | 98 | hihat | Splash cymbal (drum mode last note) |
+| 2 | 99 | fx | Explosion |
+| 2 | 100 | fx | Noise sweep |
+| 2 | 101 | fx | Noise swell |
 
 🤖 = AI-generated preset

@@ -44,7 +44,7 @@ static inline void update_inc(const user_osc_param_t *const params)
 
 void OSC_CYCLE(const user_osc_param_t *const params, int32_t *yn, const uint32_t frames)
 {
-    static float out;
+    static float out0, out1;
     static uint32_t sr_conv_count;
     static uint16_t retrig_counter;
     static float retrig_amp;
@@ -62,7 +62,7 @@ void OSC_CYCLE(const user_osc_param_t *const params, int32_t *yn, const uint32_t
             if (osc_type >= (uint8_t)OSC_WT)
             {
                 uint8_t wt_slot = osc_type - (uint8_t)OSC_WT;
-                if (wt_slot == 4) wt_slot = 5; // skip hihat
+                if (wt_slot >= 4) wt_slot++; // skip hihat
                 osc_type = (uint8_t)OSC_WT;
                 sp.wt1_slot = wt_slot;
                 sp.wt2_slot = wt_slot;
@@ -113,9 +113,11 @@ void OSC_CYCLE(const user_osc_param_t *const params, int32_t *yn, const uint32_t
         if (sr_conv_count >= k_samplerate)
         {
             sr_conv_count -= k_samplerate;
-            out = SynthVoice_process(&synth, flt_mod);
-            out *= gain * retrig_amp;
+            out0 = out1;
+            out1 = SynthVoice_process(&synth, flt_mod);
+            out1 *= gain * retrig_amp;
         }
+        const float out = out0 + (out1 - out0) * sr_conv_count / k_samplerate;
         *(y++) = safe_f32_to_q31(out);
     }
 }
@@ -130,7 +132,7 @@ void OSC_NOTEON(const user_osc_param_t *const params)
     }
     do_trigger = 1;
     if (drum_mode)
-        preset_idx = (161 - drum_mode_preset_window) + ((params->pitch) >> 8) % 24;
+        preset_idx = (175 - drum_mode_preset_window) + ((params->pitch) >> 8) % 24;
     else if (random_preset >= 0)
         preset_idx = (random_preset + (synth_random() & 0x3)) % N_PRESETS;
 }
