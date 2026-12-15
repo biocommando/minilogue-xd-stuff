@@ -15,11 +15,10 @@ static int16_t preset_idx0 = -1, preset_idx, random_preset = -1;
 static uint16_t prev_pitch;
 static uint8_t do_trigger;
 static float extra_filter_mod, gain, fm;
-static uint16_t retrig_time;
 static int8_t extra_filter_mod_sign;
 #define NO_ATTACK 2
 #define ALWAYS_SUSTAIN 1
-static uint8_t amp_eg_mode, alt_waves;
+static uint8_t amp_eg_mode, alt_waves, loop_env_select;
 static uint8_t drum_mode, drum_mode_preset_window;
 
 void OSC_INIT(uint32_t platform, uint32_t api)
@@ -46,8 +45,6 @@ void OSC_CYCLE(const user_osc_param_t *const params, int32_t *yn, const uint32_t
 {
     static float out0, out1;
     static uint32_t sr_conv_count;
-    static uint16_t retrig_counter;
-    static float retrig_amp;
     if (preset_idx != preset_idx0)
     {    
         SynthParams sp;
@@ -80,24 +77,20 @@ void OSC_CYCLE(const user_osc_param_t *const params, int32_t *yn, const uint32_t
             sp.osc2_mix = fm;
         }
         SynthVoice_set_params(&synth, &sp);
+        if (loop_env_select)
+        {
+            AdsrEnvelope_setCycleOnOff(&synth.amp_envelope, 1);
+            AdsrEnvelope_setCycleOnOff(&synth.filter_envelope, loop_env_select == 2);
+        }
+        else
+        {
+            AdsrEnvelope_setCycleOnOff(&synth.amp_envelope, 0);
+            AdsrEnvelope_setCycleOnOff(&synth.filter_envelope, 0);
+        }
         preset_idx0 = preset_idx;
     }
-    if (retrig_time)
-    {
-        retrig_counter += frames;
-        if (do_trigger)
-            retrig_amp = 1;
-        else if (retrig_counter >= retrig_time)
-        {
-            retrig_amp *= .5;
-            do_trigger = 1;
-        }
-    }
-    else
-        retrig_amp = 1;
     if (do_trigger)
     {
-        retrig_counter = 0;
         do_trigger = 0;
         prev_pitch = 0;
         SynthVoice_trigger(&synth);
@@ -115,7 +108,7 @@ void OSC_CYCLE(const user_osc_param_t *const params, int32_t *yn, const uint32_t
             sr_conv_count -= k_samplerate;
             out0 = out1;
             out1 = SynthVoice_process(&synth, flt_mod);
-            out1 *= gain * retrig_amp;
+            out1 *= gain;
         }
         const float out = out0 + (out1 - out0) * sr_conv_count / k_samplerate;
         *(y++) = safe_f32_to_q31(out);
@@ -181,35 +174,26 @@ void OSC_PARAM(uint16_t index, uint16_t value)
                 }
             }
             break;
-        case USER_PARAM__Gain__idx:
-            gain = 1 + 9 * value / 100.0f;
+        case USER_PARAM__FM__idx:
+            fm = param_val_to_f32(value);
+            preset_idx0 = -1;
             break;
         case USER_PARAM__Modifiers__idx:
-            if (value <= 3)
-            {
-                amp_eg_mode = value;
-                extra_filter_mod_sign = 1;
-            }
-            else
-            {
-                amp_eg_mode = 0;
-                extra_filter_mod_sign = -1;
-            }
+            amp_eg_mode = value;
             preset_idx0 = -1;
             break;
         case USER_PARAM__Waveform__idx:
             alt_waves = value;
             preset_idx0 = -1;
             break;
-        case USER_PARAM__FM__idx:
-            fm = value / 100.0f;
-            preset_idx0 = -1;
+        case USER_PARAM__Shape_Mod_Sign__idx:
+            extra_filter_mod_sign = 1 - 2 * value;
             break;
         case k_user_osc_param_shape:
             extra_filter_mod = param_val_to_f32(value);
             break;
         case k_user_osc_param_shiftshape:
-            retrig_time = param_val_to_f32(value) * k_samplerate;
+            gain = 1 + 9 * param_val_to_f32(value);
             break;
         default:
             break;

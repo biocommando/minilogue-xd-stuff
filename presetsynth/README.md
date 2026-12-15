@@ -33,9 +33,9 @@ modifications:
 #### Shape parameters
 - Shape:
     * Additional filter modulation. Only either opens up or closes down
-    the filter, depending on the Modifiers parameter.
+    the filter, depending on the ShapeModSign parameter.
 - Shift + Shape:
-    * Echo time (retrigger with decaying amplitude) up to 1 second.
+    * Gain: applied on top of the default output gain
 
 #### User parameters
 - 1: Preset number
@@ -49,13 +49,16 @@ modifications:
 	- 5 = Drum mode: each key in a 2-octave range plays a different preset.
 	  The selected 24 presets can be adjusted with the preset number parameter.
 	  The preset number = 1 will select only drum sounds.
-- 3: Gain: applied on top of the default output gain
+- 3: FM
+	- 0 = osc routing not touched
+	- 1-100 = rounds the osc1 tuning to closest semitone, enables
+	  osc2 to osc1 FM modulation and the parameter amount controls osc2
+	  mix.
 - 4: Modifiers:
 	- 1 = No modifiers
 	- 2 = Amp sustain level is set to 1
 	- 3 = Amp attack time is set to 0
 	- 4 = Effects from both 2 & 3
-	- 5 = Shape knob effect is reversed
 - 5: Waveform. Sets waveform for both oscillators
 	- 1 = Default from preset
 	- 2 = Sine
@@ -69,11 +72,9 @@ modifications:
 	- 10 = Vocal
 	- 11 = Athmo
 	- 12 = FM
-- 6: FM
-	- 0 = osc routing not touched
-	- 1-100 = rounds the osc1 tuning to closest semitone, enables
-	  osc2 to osc1 FM modulation and the parameter amount controls osc2
-	  mix.
+- 6: ShapeModSign:
+	- 1 = Shape opens the filter
+	- 2 = Shape closes the filter
 
 ### Presets
 
