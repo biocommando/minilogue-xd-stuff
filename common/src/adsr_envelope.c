@@ -88,7 +88,7 @@ void AdsrEnvelope_calculateNext(AdsrEnvelope *env)
     else if (env->stage < 3)
     {
         // If cycling A-D-S-A-D-S... at the end of decay stage, trigger attack again
-        if (env->cycleAttackDecay && env->stage == 1)
+        if (env->cycleAttackDecay && env->stage == 1 && (env->stages[0].length != 0 || env->stages[1].length != 0))
             triggerStage(env, 0);
         else if (env->stage == 1 && env->sustain == 0)
         {
