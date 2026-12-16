@@ -3,8 +3,8 @@
 
 #define SAMPLERATE 48000
 
-static float gain = 1, post_gain = 1;
-static float noise_gate_lev = 0.05;
+static float gain, post_gain;
+static const float noise_gate_lev = 0.05;
 int next_frame_silent = 0;
 static AsymComprParams input_compr, output_compr;
 
@@ -12,21 +12,21 @@ void MODFX_INIT(uint32_t platform, uint32_t api)
 {
     (void) platform;
     (void) api;
-    input_compr.threshold0 = 0.6;
-    input_compr.ratio0 = 0.7;
-    input_compr.threshold1 = -0.7;
-    input_compr.ratio1 = 0.6;
+    input_compr.threshold0 = 0.6f;
+    input_compr.ratio0 = 0.7f;
+    input_compr.threshold1 = -0.7f;
+    input_compr.ratio1 = 0.6f;
 
-    output_compr.threshold0 = 0.9;
-    output_compr.ratio0 = 0.8;
-    output_compr.threshold1 = -0.8;
-    output_compr.ratio1 = 0.9;
+    output_compr.threshold0 = 0.9f;
+    output_compr.ratio0 = 0.8f;
+    output_compr.threshold1 = -0.8f;
+    output_compr.ratio1 = 0.9f;
 }
 
 __fast_inline float fastsqrt(float input)
 {
     // Square root approximation using Halley's method
-    float xn = input < 0.1 ? 0.056 + 2.81 * input : 0.331 + 0.4173 * input;
+    float xn = input < 0.1f ? 0.056f + 2.81f * input : 0.331f + 0.4173f * input;
     for (int i = 0; i < 4; i++)
     {
         const float xn2 = xn * xn;
@@ -80,10 +80,10 @@ void MODFX_PARAM(uint8_t index, int32_t value)
     const float v = q31_to_f32(value);
     if (index == k_user_modfx_param_time)
     {
-        gain = 0.01 + 3.99 * v * v;
+        gain = 0.01f + 3.99f * v * v;
     }
     else if (index == k_user_modfx_param_depth)
     {
-        post_gain = v * 0.95 + 0.05;
+        post_gain = v * 0.95f + 0.05f;
     }
 }

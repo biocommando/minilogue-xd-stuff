@@ -57,8 +57,13 @@ void MODFX_PARAM(uint8_t index, int32_t value)
     const float v = q31_to_f32(value);
     if (index == k_user_modfx_param_time)
     {
-        gain = 1 + 145 * v * v;
-        gain_comp = 1.094204 + -10.038871*v + 39.380113*v*v + -72.136936*v*v*v + 62.255558*v*v*v*v + -20.432452*v*v*v*v*v;
+        const float v2 = v * v;
+        const float v3 = v2 * v;
+        const float v4 = v3 * v;
+        const float v5 = v4 * v;
+        gain = 1 + 145 * v2;
+
+        gain_comp = 1.094204f + -10.038871f * v + 39.380113f * v2 + -72.136936f * v3 + 62.255558f * v4 + -20.432452f * v5;
     }
     else if (index == k_user_modfx_param_depth)
     {

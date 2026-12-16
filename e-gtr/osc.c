@@ -10,7 +10,7 @@
 #define BASELINE_ATTACK_LENGTH_SEC 1.35f
 static struct filter_state tone_filter, noise_filter;
 static AdsrEnvelope env_a, env_d, env_noise;
-static float overall_env_val = 1, overall_env = 1;
+static float overall_env_val, overall_env;
 #define N_OSC 2
 static BasicOscillator osc[N_OSC], chirp_osc;
 
@@ -19,9 +19,9 @@ static uint8_t osc1_interval;
 static uint16_t strum_delay, strum_delay_counter;
 
 static const float invert_threshold = 17;
-static const float clip_threshold = 0.95;
+static const float clip_threshold = 0.95f;
 
-static const float intervals[] = {1.5, 2, 1.333, 1.003};
+static const float intervals[] = {1.5f, 2, 1.333f, 1.003f};
 
 #define guitar_waveform_length 134
 static const float guitar_waveform[guitar_waveform_length] = {0.04466445371508598, 0.13951027393341064, 0.24342605471611023, 0.3452039062976837,
@@ -112,15 +112,15 @@ void OSC_CYCLE(const user_osc_param_t *const params, int32_t *yn, const uint32_t
                 strum_delay_counter = 0xffff;
             }
         }
-        tri_out *= AdsrEnvelope_getEnvelope(&env_a) * 0.5;
-        wt_out *= AdsrEnvelope_getEnvelope(&env_d) * 0.5 + shape_lfo;
+        tri_out *= AdsrEnvelope_getEnvelope(&env_a) * 0.5f;
+        wt_out *= AdsrEnvelope_getEnvelope(&env_d) * 0.5f + shape_lfo;
         float noise_out = synth_random_noise();
         noise_out = process_filter(&noise_filter, noise_out);
         noise_out *= AdsrEnvelope_getEnvelope(&env_noise) * noise_mix;
 
         // tone bank
         float out = tri_out + wt_out + noise_out;
-        if (tone > 0.5)
+        if (tone > 0.5f)
           out = process_hp_filter(&tone_filter, out);
         else
           out = process_filter(&tone_filter, out);
@@ -164,7 +164,7 @@ void OSC_PARAM(uint16_t index, uint16_t value)
     {
         case USER_PARAM__Attack__idx:
             {
-                const float v = value / 100.0;
+                const float v = value / 100.0f;
                 float attack_length = BASELINE_ATTACK_LENGTH_SEC * k_samplerate;
                 attack_length = attack_length * (0.2 + v * 0.8);
                 float decay_length = attack_length * ENV_LENGTH_RATIO;
@@ -172,7 +172,7 @@ void OSC_PARAM(uint16_t index, uint16_t value)
                 AdsrEnvelope_setSustain(&env_a, 1);
                 AdsrEnvelope_setDecay(&env_d, (int)decay_length);
                 decay_length = 2 * 0.03f * k_samplerate;
-                decay_length = decay_length * (0.5 + v * 0.5);
+                decay_length = decay_length * (0.5f + v * 0.5f);
                 AdsrEnvelope_setDecay(&env_noise, (int)decay_length);
             }
             break;
@@ -181,12 +181,12 @@ void OSC_PARAM(uint16_t index, uint16_t value)
                 osc1_interval = value;
             break;
         case USER_PARAM__Noise_mix__idx:
-            noise_mix = value / 100.0 * 0.5;
+            noise_mix = value / 100.0f * 0.5f;
             break;
         case USER_PARAM__Decay__idx:
             {
-                const float v = value / 100.0;
-                overall_env = 1 - 0.0002 * v * v;
+                const float v = value / 100.0f;
+                overall_env = 1 - 0.0002f * v * v;
             }
             break;
         case USER_PARAM__Strum_delay__idx:

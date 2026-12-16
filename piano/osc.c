@@ -1,9 +1,10 @@
 #include "flt.h"
 #include "dataoscsrc.h"
 #include "userosc.h"
+#include "synth_random.h"
 #include "stuff_util.h"
 
-#define MIDDLE_C_FREQ_HZ 261.6256
+#define MIDDLE_C_FREQ_HZ 261.6256f
 
 #define RELEASE_STATE_INIT 0
 #define RELEASE_STATE_RELEASED 1
@@ -52,16 +53,6 @@ struct data_osc
 };
 
 static struct data_osc osc;
-
-// Fast pseudo random implementation
-static uint32_t rand_state = 123;
-static inline uint32_t next_random()
-{
-    rand_state ^= rand_state << 13;
-    rand_state ^= rand_state >> 17;
-    rand_state ^= rand_state << 5;
-    return rand_state;
-}
 
 static inline uint32_t calc_loopback_point(float v)
 {
@@ -126,7 +117,7 @@ void OSC_CYCLE(const user_osc_param_t *const params, int32_t *yn, const uint32_t
         {
             if (osc.loopback_bounce_counter > 0)
             {
-                if (osc.loopback_bounce_full_reset_prob && (next_random() & 63) < osc.loopback_bounce_full_reset_prob)
+                if (osc.loopback_bounce_full_reset_prob && (synth_random() & 63) < osc.loopback_bounce_full_reset_prob)
                     osc.phase = 0;
                 else
                     osc.phase = osc.loopback_bounce_offset * loopback_point;
@@ -151,14 +142,14 @@ void OSC_NOTEON(const user_osc_param_t *const params)
     const float freq = calc_freq(params);
 
     float ffreq = freq * osc.bwlim_ratio;
-    if (ffreq > k_samplerate * 0.4)
-        ffreq = k_samplerate * 0.4;
+    if (ffreq > k_samplerate * 0.4f)
+        ffreq = k_samplerate * 0.4f;
     init_filter(&osc.bwlim, ffreq, k_samplerate);
 
     osc.inc = calc_inc(freq);
     osc.phase = 0;
     osc.release_state = RELEASE_STATE_INIT;
-    osc.loopback_bounce_counter = osc.loopback_bounce_offset < 0.001 ? 0 : osc.n_loopback_bounce;
+    osc.loopback_bounce_counter = osc.loopback_bounce_offset < 0.001f ? 0 : osc.n_loopback_bounce;
 }
 
 void OSC_NOTEOFF(const user_osc_param_t *const params)
@@ -171,16 +162,16 @@ void OSC_PARAM(uint16_t index, uint16_t value)
 {
     switch (index)
     {
-        case k_user_osc_param_id1:
+        case USER_PARAM__Loop_Mode__idx:
             osc.tail_loop_mode = value == 0 ? TAIL_LOOP_MODE_TO_END : TAIL_LOOP_MODE_INFINITE;
             break;
-        case k_user_osc_param_id2:
+        case USER_PARAM__Bounce_Count__idx:
             osc.n_loopback_bounce = (uint8_t) value + 1;
             break;
-        case k_user_osc_param_id3:
+        case USER_PARAM__Bnc_Rst_Prob__idx:
             osc.loopback_bounce_full_reset_prob = value;
             break;
-        case k_user_osc_param_id4:
+        case USER_PARAM__BW_Limit__idx:
             if (value == 0)
                 value = 20;
             osc.bwlim_ratio = value;

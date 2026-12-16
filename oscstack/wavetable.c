@@ -67,9 +67,6 @@ static const float wt[] = {
 0.264892, 0.285243, 0.323925, 0.341790, 0.380313, 0.393369, 0.434139, 0.419576,
 };
 
-const float *get_wt()
-{
-return wt;
-}
+const float *get_wt() { return wt; }
 
 int get_wt_size() { return sizeof(wt) / sizeof(float); }

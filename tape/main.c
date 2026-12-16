@@ -7,38 +7,38 @@
 static SimpleOscillator wow_osc;
 static float wow_gain;
 
-static float delay_line[DL_LEN], dl_acc = 0, dl_val[2] = { 0, 0 };
+static float delay_line[DL_LEN], dl_acc, dl_val[2];
 
-static uint16_t dl_idx = 0;
+static uint16_t dl_idx;
 static struct filter_state lpf;
-static float gain = 1.5, out_gain = 1;
+static float gain, out_gain;
 static float lpf_cutoff_max, lpf_cutoff_mod_max;
-static float hiss_gain = 1;
-static float pitch_noise_gain = 1;
-static float hum_gain = 1;
-static uint16_t hum_counter = 0;
-static uint32_t noise_gate_counter = 0;
+static float hiss_gain;
+static float pitch_noise_gain;
+static float hum_gain;
+static uint16_t hum_counter;
+static uint32_t noise_gate_counter;
 
 #define SAMPLERATE 48000
 #define HUM_COUNTER_RESET (48000 / HUM_FREQ_HZ)
 #define HUM_COUNTER_HALF_WAVE (HUM_COUNTER_RESET / 2)
-#define INPUT_NOISE_GATE_THD 1e-4
+#define INPUT_NOISE_GATE_THD 1e-4f
 
 static const float target_speed = 1.0f;
 static float current_speed = 1.0f;
-static float integrator = 0.0f;
-static float disturbance_gain = 1;
-static uint8_t disturbance_prob = 5;
+static float integrator;
+static float disturbance_gain;
+static uint8_t disturbance_prob;
 
-static float Kp = 0.05f;
-static float Ki = 0.001f;
+static float Kp;
+static const float Ki = 0.001f;
 
 static inline float update_tape_speed(uint32_t frames)
 {
     float disturbance = 0.0f;
     if ((synth_random() & 0x3FF) < disturbance_prob * frames)
     {
-        disturbance = (-0.01f - (synth_random() & 0xFFFFF) / (float) 0xFFFFF * 0.05f) * disturbance_gain;
+        disturbance = (-0.01f - synth_randomf() * 0.05f * disturbance_gain;
     }
     SimpleOscillator_calculateNext(&wow_osc);
     disturbance += SimpleOscillator_getValue(&wow_osc, OSC_TRIANGLE) * wow_gain;
@@ -97,12 +97,12 @@ void MODFX_PROCESS(const float *main_xn, float *main_yn, const float *sub_xn, fl
         else
             noise_gate_counter = 0;
 
-        input += ((synth_random() & 0xFFFFF) / (float) 0x7FFFFFF) * hiss_gain;
+        input += synth_random_noise() * hiss_gain;
         hum_counter = hum_counter < HUM_COUNTER_RESET ? hum_counter + 1 : 0;
         input += hum_counter < HUM_COUNTER_HALF_WAVE ? -hum_gain : hum_gain;
         if (i & 1)
         {
-            float low_freq_noise = ((synth_random() & 0xFFFFF) / (float) 0xFFFFF - 0.5f) * 0.01f;
+            float low_freq_noise = synth_random_noise() * 0.005f;
             current_speed += low_freq_noise * pitch_noise_gain;
         }
         dl_acc += current_speed;
@@ -133,7 +133,7 @@ void MODFX_PROCESS(const float *main_xn, float *main_yn, const float *sub_xn, fl
         else if (output < -1)
             output = -1;
         else
-            output = (output - output * output * output / 3) * 1.5;
+            output = (output - output * output * output / 3) * 1.5f;
 
         output = process_filter(&lpf, output);
         output *= out_gain;
@@ -182,7 +182,7 @@ void MODFX_PARAM(uint8_t index, int32_t value)
         gain = 1 + v * v * GAIN_MULT;
         out_gain = 1 / (GAIN_COMP_RANGE_MIN + GAIN_COMP_RANGE_DELTA * v);
         lpf_cutoff_max = FLT_CUT_MAX - FLT_CUT_DELTA * v;
-        lpf_cutoff_mod_max = FLT_CUT_MOD_MIN + get_log_scale_val((float)FLT_CUT_MOD_DELTA / (1 << N_OCTAVES), v * 1.05);
+        lpf_cutoff_mod_max = FLT_CUT_MOD_MIN + get_log_scale_val((float)FLT_CUT_MOD_DELTA / (1 << N_OCTAVES), v * 1.05f);
         hiss_gain = HISS_MIN + HISS_DELTA * v;
         hum_gain = HUM_MIN + HUM_DELTA * v * v;
     }

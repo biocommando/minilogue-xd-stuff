@@ -4,7 +4,7 @@
 #include "segments.h"
 #include "simple_oscillator.h"
 
-#define MIDDLE_C_FREQ_HZ 261.6256
+#define MIDDLE_C_FREQ_HZ 261.6256f
 
 #define LOOP_MODE_NO_LOOP 2
 #define LOOP_MODE_LOOP_START 1

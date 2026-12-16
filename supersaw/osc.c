@@ -9,20 +9,20 @@
 
 #define N_OSC 13
 
-COMPCLIP(compress, 0.85, 0.1, 0.99);
+COMPCLIP(compress, 0.85f, 0.1f, 0.99f);
 
 static SimpleOscillator oscs[N_OSC];
 static float orig_freqs[N_OSC];
 static float osc_vol[N_OSC];
 
-static float drift_p = 0;
+static float drift_p;
 static uint32_t drift_acc[N_OSC];
 
-static float ph_rand = 0;
+static float ph_rand;
 
-static uint8_t first_note_on = 0;
+static uint8_t first_note_on;
 static uint32_t synth_random_init_value = 1;
-static uint8_t n_oscs = N_OSC;
+static uint8_t n_oscs;
 
 static uint8_t gate_mode = 1, gate_pattern_i, gate_pattern[8], gate_pattern_len;
 #define GATE_PATTERN(n,len,a,b,c,d,e,f,g,h) \
@@ -30,11 +30,11 @@ static uint8_t gate_mode = 1, gate_pattern_i, gate_pattern[8], gate_pattern_len;
       gate_pattern[3] = d; gate_pattern[4] = e; gate_pattern[5] = f; \
       gate_pattern[6] = g; gate_pattern[7] = h; gate_pattern_len = len; \
     } break;
-float gate_vol = 1;
+static float gate_vol = 1;
 
-struct filter_state hpf = { 0, 0, 0, 0 };
+static struct filter_state hpf;
 
-static uint8_t hpf_enabled = 0;
+static uint8_t hpf_enabled;
 
 void OSC_INIT(uint32_t platform, uint32_t api)
 {
@@ -50,8 +50,8 @@ void OSC_INIT(uint32_t platform, uint32_t api)
 __fast_inline void update_inc(const user_osc_param_t *const params, uint32_t frames)
 {
     // Max drift +-1 semitone.
-    const float _drift_factor_positive = 0.05946309435929531 * drift_p; // 2**(1/12)-1
-    const float _drift_factor_negative = 0.05612568731830658 * drift_p; // 1-1/(2**(1/12))
+    const float _drift_factor_positive = 0.05946309435929531f * drift_p; // 2**(1/12)-1
+    const float _drift_factor_negative = 0.05612568731830658f * drift_p; // 1-1/(2**(1/12))
     const float inc = osc_w0f_for_note((params->pitch) >> 8, params->pitch & 0xFF);
     for (int i = 0; i < N_OSC; i++)
     {
@@ -83,7 +83,7 @@ void OSC_CYCLE(const user_osc_param_t *const params, int32_t *yn, const uint32_t
     const float shape_lfo = q31_to_f32(params->shape_lfo);
     if (shape_lfo > shape_lfo_peak)
         shape_lfo_peak = shape_lfo;
-    if ((gate_mode && shape_lfo > 0.01) || (!gate_mode && shape_lfo < -0.01))
+    if ((gate_mode && shape_lfo > 0.01f) || (!gate_mode && shape_lfo < -0.01f))
     {
         gate_mode = 1 - gate_mode;
         gate_pattern_i++;
@@ -142,19 +142,19 @@ void OSC_PARAM(uint16_t index, uint16_t value)
     {
         case USER_PARAM__Amp_dist__idx:
         {
-            amp_dist = 1 - value / 100.0;
+            amp_dist = 1 - value / 100.0f;
             calc_volume();
         }
             break;
         case USER_PARAM__Attenuation__idx:
         {
-            initial_vol = 0.5 - 0.45 * value / 100.0;
+            initial_vol = 0.5f - 0.45f * value / 100.0f;
             calc_volume();
         }
             break;
         case USER_PARAM__Ph_rand_mod__idx:
         {
-            ph_rand = 1 - value / 100.0;
+            ph_rand = 1 - value / 100.0f;
         }
             break;
         case USER_PARAM__Num_oscs__idx:

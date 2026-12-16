@@ -24,6 +24,7 @@ float calculate_allpass_state(float input, struct allpass_state *s)
     return out;
 }
 
+// Note these can be multiplied by up to 8, making maximum 1775*8=14200
 static const int mem_lens[NDELS] = {
     1775, 640, 120, 985, 1188, 738, 1724, 1156
 };

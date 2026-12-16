@@ -8,11 +8,11 @@
 #define N_OSC 3
 static BasicOscillator osc[N_OSC];
 
-static enum OscType waveform[N_OSC] = { OSC_TRIANGLE, OSC_TRIANGLE, OSC_TRIANGLE, };
-static float osc_mix[N_OSC] = { 0, 0, 0, };
+static enum OscType waveform[N_OSC];
+static float osc_mix[N_OSC];
 
-static float noise_mix = 0;
-static float wt_pos = 0;
+static float noise_mix;
+static float wt_pos;
 static float inclist[N_OSC] = { 1, 1, 1, };
 
 void OSC_INIT(uint32_t platform, uint32_t api)
@@ -45,7 +45,7 @@ void OSC_CYCLE(const user_osc_param_t *const params, int32_t *yn, const uint32_t
     while (mod_wt_pos < 0)
         mod_wt_pos += 1;
     for (int i = 0; i < N_OSC; i++)
-        BasicOscillator_setWaveTableParams(&osc[i], mod_wt_pos, 0.25);
+        BasicOscillator_setWaveTableParams(&osc[i], mod_wt_pos, 0.25f);
 
     OSC_LOOP(y, yn, frames)
     {
@@ -64,9 +64,9 @@ void OSC_CYCLE(const user_osc_param_t *const params, int32_t *yn, const uint32_t
     }
 }
 
-static uint8_t first_note_on = 2;
 void OSC_NOTEON(const user_osc_param_t *const params)
 {
+    static uint8_t first_note_on = 2;
     if (first_note_on)
     {
         // synth_random's distribution isn't the best in the world so we're
@@ -107,7 +107,7 @@ static int o2_octave = 0, o2_detune = 0;
 void set_o2_base_inc()
 {
     const int oct_mult = 1 << o2_octave;
-    float inc = 0.25 * oct_mult;
+    float inc = 0.25f * oct_mult;
     inclist[1] = inc * detune_tbl[o2_detune];
     inclist[2] = inc / detune_tbl[o2_detune];
     if (o2_detune == 0)
@@ -138,14 +138,14 @@ void OSC_PARAM(uint16_t index, uint16_t value)
             set_waveform(0, value);
             break;
         case USER_PARAM__O1_Atten__idx:
-            osc_mix[0] = 1 - value / 100.0;
+            osc_mix[0] = 1 - value / 100.0f;
             break;
         case USER_PARAM__O2_Waveform__idx:
             set_waveform(1, value);
             set_waveform(2, value);
             break;
         case USER_PARAM__O2_Mix__idx:
-            osc_mix[1] = value / 100.0;
+            osc_mix[1] = value / 100.0f;
             set_o2_base_inc();
             break;
         case USER_PARAM__O2_Octave__idx:

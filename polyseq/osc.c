@@ -13,7 +13,7 @@ struct step {
 
 #define N_STEPS 2048
 static struct step steps[N_STEPS];
-static uint32_t n_steps = 0;
+static uint32_t n_steps;
 
 static struct {
     uint32_t step_idx, state, inc, pos, next_event_pos;
@@ -181,8 +181,8 @@ static float note_factors_inv[128] =
     0.000821188, 0.000775098, 0.000731595, 0.000690534, 0.000651777, 
 };
 
-#define NOTE_FREE_THD 0.01
-#define NOTE_DEAD_THD 0.0001
+#define NOTE_FREE_THD 0.01f
+#define NOTE_DEAD_THD 0.0001f
 
 typedef struct {
     BlOscillator osc;
@@ -199,9 +199,10 @@ static Voice voices[N_VOICES];
 #define FOR_EACH_VOICE(voice_var, expr) \
     for (Voice *voice_var = voices; voice_var < voices + N_VOICES; voice_var++) expr
 
-static uint8_t kb_tracking = 0, split_at_note = 0, split_mode = 0, current_note,
-               steal_idx = 0, kb_track_base_note;
-static float current_inc = BASE_NOTE_INC, env_param = 0, volume = 1.0f / N_VOICES;
+static uint8_t kb_tracking, split_at_note, split_mode, current_note,
+               steal_idx, kb_track_base_note;
+static float current_inc = BASE_NOTE_INC, env_param;
+static const float volume = 1.0f / N_VOICES;
 
 static inline void update_current_inc(const user_osc_param_t *const params)
 {
@@ -270,7 +271,7 @@ static inline void progress_sequence()
 
             voice->note = note;
             voice->vol = NOTE_FREE_THD;
-            voice->env = 1.14;
+            voice->env = 1.14f;
             voice->note_free = 0;
             update_inc(voice);
         }

@@ -4,15 +4,16 @@
 #include "userosc.h"
 #include "synth_random.h"
 #include "stuff_util.h"
+#include "manifest_params.h"
 
 static AdsrEnvelope env;
 static MicrotrackerMoog filter;
 static BasicOscillator osc, sub;
 
 static enum OscType waveform = OSC_TRIANGLE, wf_sqr = OSC_SQUARE;
-static enum OscType *sub_waveform = NULL;
-static float sub_mix = 0, main_mix = 1;
-static uint8_t noise_on = 0, sub_noise_mask = 7;
+static enum OscType *sub_waveform;
+static float sub_mix, main_mix;
+static uint8_t noise_on, sub_noise_mask;
 
 #define WT_LEN 128
 #define WT_NUM 4
@@ -39,7 +40,7 @@ void OSC_INIT(uint32_t platform, uint32_t api)
             if (wi == WT_TYPE_NOISE)
                 y = synth_random_noise();
             else if (wi == WT_TYPE_NOISE_SAW)
-                y = 2 * ((i / (float) WT_LEN - 0.5) + synth_randomf() - 0.5);
+                y = 2 * ((i / (float) WT_LEN - 0.5f) + synth_randomf() - 0.5f);
             else if (wi == WT_TYPE_PULSE)
                 y = i > 10 ? 1 : -1;
             else if (wi == WT_TYPE_THIN_PULSE)
@@ -55,7 +56,7 @@ static inline void update_inc(const user_osc_param_t *const params)
 {
     const float inc = osc_w0f_for_note((params->pitch) >> 8, params->pitch & 0xFF);
     BasicOscillator_setFrequency(&osc, inc);
-    BasicOscillator_setFrequency(&sub, inc * 0.5);
+    BasicOscillator_setFrequency(&sub, inc * 0.5f);
 }
 
 void OSC_CYCLE(const user_osc_param_t *const params, int32_t *yn, const uint32_t frames)
@@ -114,19 +115,19 @@ void OSC_PARAM(uint16_t index, uint16_t value)
 {
     switch (index)
     {
-        case k_user_osc_param_id1:
-            AdsrEnvelope_setAttack(&env, 4 * k_samplerate * (value / 100.0));
+        case USER_PARAM__Attack__idx:
+            AdsrEnvelope_setAttack(&env, 4 * k_samplerate * (value / 100.0f));
             break;
-        case k_user_osc_param_id2:
-            AdsrEnvelope_setDecay(&env, 4 * k_samplerate * (value / 100.0));
+        case USER_PARAM__Decay__idx:
+            AdsrEnvelope_setDecay(&env, 4 * k_samplerate * (value / 100.0f));
             break;
-        case k_user_osc_param_id3:
-            AdsrEnvelope_setSustain(&env, value / 100.0);
+        case USER_PARAM__Sustain__idx:
+            AdsrEnvelope_setSustain(&env, value / 100.0f);
             break;
-        case k_user_osc_param_id4:
-            AdsrEnvelope_setRelease(&env, 4 * k_samplerate * (value / 100.0));
+        case USER_PARAM__Release__idx:
+            AdsrEnvelope_setRelease(&env, 4 * k_samplerate * (value / 100.0f));
             break;
-        case k_user_osc_param_id5:
+        case USER_PARAM__Waveform__idx:
             noise_on = 0;
             if (value == 0)
                 waveform = OSC_SAW;
@@ -151,7 +152,7 @@ void OSC_PARAM(uint16_t index, uint16_t value)
                     wt_index = WT_TYPE_NOISE_SAW;
                 else
                 {
-                    win = (value - 6) * 0.25;
+                    win = (value - 6) * 0.25f;
                     if (win > 1)
                         win = 1;
                 }
@@ -163,7 +164,7 @@ void OSC_PARAM(uint16_t index, uint16_t value)
                 BasicOscillator_setWaveTableParams(&sub, 0, win);
             }
             break;
-        case k_user_osc_param_id6:
+        case USER_PARAM__Sub_mix__idx:
             if (value > 100)
             {
                 sub_waveform = &wf_sqr;
@@ -176,7 +177,7 @@ void OSC_PARAM(uint16_t index, uint16_t value)
                 value = 100 - value;
                 sub_noise_mask = 7;
             }
-            sub_mix = value / 100.0;
+            sub_mix = value / 100.0f;
             main_mix = 1 - sub_mix;
             break;
         case k_user_osc_param_shape:

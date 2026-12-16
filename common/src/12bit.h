@@ -1,4 +1,5 @@
 #pragma once
+#include <stdint.h>
 
 static inline int16_t to_signed_12bitval(int16_t v)
 {

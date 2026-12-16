@@ -1,11 +1,11 @@
 #include "2opfmsynth.h"
 #include "userosc.h"
 #include "stuff_util.h"
+#include "manifest_params.h"
 
 static VoiceFmSynth2Op v1, v2;
 
-static float mix = 0.5f;
-static float asym_clip = 1.0f;
+static float mix, asym_clip;
 
 static inline float calc_exp_env(int16_t p)
 {
@@ -13,7 +13,7 @@ static inline float calc_exp_env(int16_t p)
         return 1;
     const uint16_t ap = p > 0 ? p : -p;
     const float len_s = ap / 16.667f;   //Max 6 sec.
-    const float target = 0.01;  //=-40 dB
+    const float target = 0.01f;  //=-40 dB
     float env = powf(target, 1.0f / (k_samplerate * len_s));
     if (p < 0 && env != 0)
     {
@@ -26,8 +26,6 @@ void OSC_INIT(uint32_t platform, uint32_t api)
 {
     (void) platform;
     (void) api;
-    memset(&v1, 0, sizeof(v1));
-    memset(&v2, 0, sizeof(v2));
 }
 
 static inline void update_inc(const user_osc_param_t *const params)
@@ -79,25 +77,25 @@ void OSC_NOTEOFF(const user_osc_param_t *const params)
 
 void OSC_PARAM(uint16_t index, uint16_t value)
 {
-    const float default_mod_amount = 0.5;
+    const float default_mod_amount = 0.5f;
     switch (index)
     {
-        case k_user_osc_param_id1:
+        case USER_PARAM__S1_Ratio__idx:
             SET_FREQ_RATIO_PARAM(v1);
             break;
-        case k_user_osc_param_id2:
+        case USER_PARAM__S1_ModAmt__idx:
             SET_MOD_AMT_PARAM(v1);
             break;
-        case k_user_osc_param_id3:
+        case USER_PARAM__S1_Env__idx:
             SET_MOD_ENV_PARAM(v1);
             break;
-        case k_user_osc_param_id4:
+        case USER_PARAM__S2_Ratio__idx:
             SET_FREQ_RATIO_PARAM(v2);
             break;
-        case k_user_osc_param_id5:
+        case USER_PARAM__S2_ModAmt__idx:
             SET_MOD_AMT_PARAM(v2);
             break;
-        case k_user_osc_param_id6:
+        case USER_PARAM__S2_Env__idx:
             SET_MOD_ENV_PARAM(v2);
             break;
         case k_user_osc_param_shape:

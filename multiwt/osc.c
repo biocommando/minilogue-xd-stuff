@@ -6,11 +6,10 @@
 #include "stuff_util.h"
 
 static BasicOscillator osc, osc2, lfo;
-static float window = 1, pos = 0, wt_param = 0;
-static int ordering = 0;
-static enum OscType lfo_type = OSC_TRIANGLE;
-static float lfo_int = 0;
-static uint32_t sticky = 0, sticky_counter = 0;
+static float window, pos, wt_param;
+static int ordering;
+static float lfo_int;
+static uint32_t sticky, sticky_counter;
 
 #define LFO_TARGET_WIN 1
 #define LFO_TARGET_POS 2
@@ -53,7 +52,7 @@ void OSC_CYCLE(const user_osc_param_t *const params, int32_t *yn, const uint32_t
     // No point in setting any osc2 values elsewhere as osc2 always
     // starts as a carbon copy of osc.
     memcpy(&osc2, &osc, sizeof(osc));
-    const float lfo_val = BasicOscillator_getValue(&lfo, lfo_type) * lfo_int;
+    const float lfo_val = BasicOscillator_getValue(&lfo, OSC_TRIANGLE) * lfo_int;
 
     float mod_pos = pos, mod_window = window;
     if (sticky_counter >= sticky)
@@ -82,7 +81,7 @@ void OSC_CYCLE(const user_osc_param_t *const params, int32_t *yn, const uint32_t
     }
     BasicOscillator_setWaveTableParams(&osc, mod_pos, mod_window);
 
-    const float mix_inc = 1.0 / frames;
+    const float mix_inc = 1.0f / frames;
     float mix = 0;
 
     OSC_LOOP(y, yn, frames)
@@ -115,16 +114,16 @@ void OSC_PARAM(uint16_t index, uint16_t value)
     switch (index)
     {
         case USER_PARAM__Position__idx:
-            pos = value / 100.0;
+            pos = value / 100.0f;
             break;
         case USER_PARAM__Order__idx:
             ordering = value % ORDER_MAP_SIZE;
             break;
         case USER_PARAM__LFO_Int__idx:
-            lfo_int = value / 100.0;
+            lfo_int = value / 100.0f;
             break;
         case USER_PARAM__LFO_Freq__idx:
-            BasicOscillator_setFrequency(&lfo, (value + 1) / 100.0 / k_samplerate);
+            BasicOscillator_setFrequency(&lfo, (value + 1) / 100.0f / k_samplerate);
             break;
         case USER_PARAM__LFO_Target__idx:
             lfo_target = (value + 1) & LFO_TARGET_ALL;
@@ -133,14 +132,10 @@ void OSC_PARAM(uint16_t index, uint16_t value)
             sticky = k_samplerate / 100 * value;
             break;
         case k_user_osc_param_shape:
-        {
-            wt_param = param_val_to_f32(value) * 0.99;
-        }
+            wt_param = param_val_to_f32(value) * 0.99f;
             break;
         case k_user_osc_param_shiftshape:
-        {
-            window = 0.05 + 0.95 * (1 - param_val_to_f32(value));
-        }
+            window = 0.05f + 0.95f * (1 - param_val_to_f32(value));
             break;
         default:
             break;

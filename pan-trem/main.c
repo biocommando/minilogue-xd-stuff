@@ -40,11 +40,11 @@ void MODFX_PARAM(uint8_t index, int32_t value)
     const float v = q31_to_f32(value);
     if (index == k_user_modfx_param_time)
     {
-        osc_ph_inc = v * 10.0 / 48000.0;
+        osc_ph_inc = v * 10.0f / 48000.0f;
     }
     else if (index == k_user_modfx_param_depth)
     {
-        mod_gain = (v - 0.5) * 2;
-        osc_ph_offset = v * 0.5;
+        mod_gain = (v - 0.5f) * 2;
+        osc_ph_offset = v * 0.5f;
     }
 }

@@ -6,7 +6,7 @@
 
 static uint16_t delay, flanger_pos, delay_pos;
 
-static __sdram float flanger_buf[DELAY_BUF_LEN];
+static __sdram float flanger_buf[FLANGER_BUF_LEN];
 static __sdram float delay_buf[DELAY_BUF_LEN];
 
 static float flanger_mix;

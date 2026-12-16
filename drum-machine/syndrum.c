@@ -11,9 +11,10 @@
 #endif
 #include "simple_oscillator.h"
 #include "flt.h"
+#include "synth_random.h"
 
-static SimpleOscillator syn_drum_osc = {.phase = 0,.frequency = 0.0001 };
-static SimpleOscillator syn_drum_lfo = {.phase = 0,.frequency = 0.0001 };
+static SimpleOscillator syn_drum_osc;
+static SimpleOscillator syn_drum_lfo;
 
 static float syn_drum_pitch_mod;
 static float syn_drum_vol, syn_drum_vol_mod;
@@ -21,27 +22,16 @@ static float syn_drum_osc_mix, syn_drum_noise_mix;
 static enum OscType syn_drum_osc_type;
 
 static uint8_t use_hpf, use_lfo;
-// Fixed high pass filter at 6 kHz
-static struct filter_state hpf = {.factor = 0.5600991537930968,.state0 = 0,.state1 = 0 };
-
-// Fast pseudo random implementation
-static uint32_t rand_state = 123;
-static uint32_t next_random()
-{
-    rand_state ^= rand_state << 13;
-    rand_state ^= rand_state >> 17;
-    rand_state ^= rand_state << 5;
-    return rand_state;
-}
+static struct filter_state hpf;
 
 static float noise;             // last noise value (-1..1) saved here to prevent the need for rng calls elsewhere
-static uint8_t variation = 0;
+static uint8_t variation;
 float process_syn_drum()
 {
     SimpleOscillator_calculateNext(&syn_drum_osc);
     float v = SimpleOscillator_getValue(&syn_drum_osc, syn_drum_osc_type);
     v *= syn_drum_osc_mix;
-    noise = (0x7fffffff - (int) next_random()) / (float) (0x7fffffff);
+    noise = synth_random_noise();
     v += noise * syn_drum_noise_mix;
     if (use_hpf)
         v = process_hp_filter(&hpf, v);
@@ -200,9 +190,9 @@ static const struct syn_drum_params_t syn_drum_params[] = {
 
 };
 
-#define ENV_MAX_LEN 0.9995
+#define ENV_MAX_LEN 0.9995f
 #define EXP_ENV(x) ENV_MAX_LEN + (1 - ENV_MAX_LEN) * x
-#define uint8_to_f(x) (x / 255.0)
+#define uint8_to_f(x) (x / 255.0f)
 
 static inline void _set_syn_drum_params(const struct syn_drum_params_t *params)
 {
@@ -217,11 +207,11 @@ static inline void _set_syn_drum_params(const struct syn_drum_params_t *params)
     syn_drum_vol = 1;
     use_hpf = flags & (SD_USE_HPF | SD_HPF_LOW_FREQ);
     if (flags & (SD_USE_HPF | SD_HPF_LOW_FREQ))
-        hpf.factor = 0.7180302001078813;        // 3 kHz
+        hpf.factor = 0.7180302001078813f;        // 3 kHz
     else if (flags & SD_HPF_LOW_FREQ)
-        hpf.factor = 0.8842517205783795;        // 1 kHz
+        hpf.factor = 0.8842517205783795f;        // 1 kHz
     else
-        hpf.factor = 0.5600991537930968;        // 6 kHz
+        hpf.factor = 0.5600991537930968f;        // 6 kHz
     use_lfo = flags & (SD_USE_LFO | SD_USE_LFO_FAST);
 
     int lfo_freq = 12;
@@ -233,8 +223,8 @@ static inline void _set_syn_drum_params(const struct syn_drum_params_t *params)
 
     if (flags & SD_LONG_ENV)
     {
-        syn_drum_vol_mod = syn_drum_vol_mod + (1 - syn_drum_vol_mod) * 0.5;
-        syn_drum_pitch_mod = syn_drum_vol_mod + (1 - syn_drum_vol_mod) * 0.5;
+        syn_drum_vol_mod = syn_drum_vol_mod + (1 - syn_drum_vol_mod) * 0.5f;
+        syn_drum_pitch_mod = syn_drum_vol_mod + (1 - syn_drum_vol_mod) * 0.5f;
     }
 
     syn_drum_lfo.phase = 0;

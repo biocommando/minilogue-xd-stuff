@@ -33,7 +33,7 @@ static struct compressed_osc osc;
 static float gain;
 
 static const float invert_threshold = 17;
-static const float clip_threshold = 0.95;
+static const float clip_threshold = 0.95f;
 
 // Gate mode
 static uint8_t note_off_received = 0;
@@ -65,7 +65,6 @@ void OSC_INIT(uint32_t platform, uint32_t api)
 {
     (void) platform;
     (void) api;
-    set_syn_drum_params(0, 1);
 }
 
 void OSC_CYCLE(const user_osc_param_t *const params, int32_t *yn, const uint32_t frames)
@@ -79,8 +78,8 @@ void OSC_CYCLE(const user_osc_param_t *const params, int32_t *yn, const uint32_t
 
     // Compensate compression here to keep the decompression
     // as purely integer maths
-    const float g1 = mod_syn_drum_mix < 0.5 ? 1/7.0f : 2/7.0f - 2/7.0f * mod_syn_drum_mix;
-    const float g2 = mod_syn_drum_mix < 0.5 ? 2 * mod_syn_drum_mix : 1;
+    const float g1 = mod_syn_drum_mix < 0.5f ? 1/7.0f : 2/7.0f - 2/7.0f * mod_syn_drum_mix;
+    const float g2 = mod_syn_drum_mix < 0.5f ? 2 * mod_syn_drum_mix : 1;
 
     OSC_LOOP(y, yn, frames)
     {
@@ -96,7 +95,7 @@ void OSC_CYCLE(const user_osc_param_t *const params, int32_t *yn, const uint32_t
 
         out *= mix_vol;
         if (note_off_received)
-            mix_vol *= 0.95;
+            mix_vol *= 0.95f;
 
         *(y++) = f32_to_q31(out);
     }
@@ -104,13 +103,13 @@ void OSC_CYCLE(const user_osc_param_t *const params, int32_t *yn, const uint32_t
 
 void OSC_NOTEON(const user_osc_param_t *const params)
 {
-    float base_freq = 44100.0 / k_samplerate;
+    float base_freq = 44100.0f / k_samplerate;
     const int pitch = (params->pitch) >> 8;
     const int note = pitch % 12;
     int octave = pitch / 12;
-    float freq_octave = 0.5;
+    float freq_octave = 0.5f;
     while (octave--)
-        freq_octave *= 1.148698354997035;
+        freq_octave *= 1.148698354997035f;
 
     int load_wave = 0;
     switch (note)
@@ -171,7 +170,7 @@ void OSC_NOTEOFF(const user_osc_param_t *const params)
 
 static void set_mix_vol(uint8_t idx, uint16_t value)
 {
-    sample_mix_vol[idx] = 1.0 - value / 100.0;
+    sample_mix_vol[idx] = 1.0f - value / 100.0f;
 }
 
 void OSC_PARAM(uint16_t index, uint16_t value)
@@ -204,11 +203,10 @@ void OSC_PARAM(uint16_t index, uint16_t value)
             set_mix_vol(WAVEFORM_ID_ht, value);
             break;
         case k_user_osc_param_shiftshape:
-        {
-            const float fval = param_val_to_f32(value);
-            gain = 1.0 + fval * 20;
-            //init_filter(&pre_dist_flt, (1 - fval * 0.8) * 0.5 * k_samplerate, k_samplerate);
-        }
+            {
+                const float fval = param_val_to_f32(value);
+                gain = 1.0f + fval * 20;
+            }
             break;
         case k_user_osc_param_shape:
             syn_drum_mix = param_val_to_f32(value);

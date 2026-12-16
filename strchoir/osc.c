@@ -6,7 +6,7 @@
 #include "synth_random.h"
 #include "stuff_util.h"
 
-#define MIDDLE_C_FREQ_HZ 261.6256
+#define MIDDLE_C_FREQ_HZ 261.6256f
 #define DATA_SAMPLERATE 16000
 
 #define N_OSC 4
@@ -172,7 +172,7 @@ void OSC_CYCLE(const user_osc_param_t *const params, int32_t *yn, const uint32_t
         else if (out < -1)
             out = -1;
         else
-            out = out - out * out * out * 0.33333f;
+            out = (out - out * out * out * 0.33333f) * 1.5f;
         out = process_filter(&tape.lpf, out);
         out *= tape.post_gain;
         const float abs_out = fabsf(out);
@@ -243,9 +243,9 @@ void OSC_PARAM(uint16_t index, uint16_t value)
                 tape.post_gain = 1.0f / (1 + 4 * v);
                 tape.hiss = 0.1f * v;
                 tape.pitch_jerk_threshold = 1 - v * 0.2f;
-                tape.pitch_jerk_amount = v * 0.1;
+                tape.pitch_jerk_amount = v * 0.1f;
                 tape.lpf_cutoff_max = 15000 - 8000 * v;
-                tape.lpf_cutoff_mod_max = 4000 + get_log_scale_val((float)8000 / (1 << N_OCTAVES), v * 1.05);
+                tape.lpf_cutoff_mod_max = 4000 + get_log_scale_val((float)8000 / (1 << N_OCTAVES), v * 1.05f);
             }
             break;
         case USER_PARAM__Piano_octave__idx:
