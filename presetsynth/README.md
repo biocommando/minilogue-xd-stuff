@@ -1,6 +1,8 @@
 ## Preset Synth
 User oscillator that has a full synth engine, but it's only controllable
-by selecting one of the 142 presets.
+by selecting one of the 303 presets. Presets are split into 3 banks.
+The last bank is generated using a script that combines multiple presets
+from the other two banks together.
 
 The engine is a substractive synthesizer with roughly the following kind of architecture.
 Signal sources and destinations marked by `*NUMBER`.
@@ -42,11 +44,12 @@ modifications:
 - 2: Bank number
 	- 1 = Bank 1
 	- 2 = Bank 2
-	- 3 = Random mode: on each note on, picks a random preset from bank 1
+	- 3 = Bank 3
+	- 4 = Random mode: on each note on, picks a random preset from bank 1
 	  starting from selected preset number and ranging to preset number + 3.
-	- 4 = Random mode: on each note on, picks a random preset from bank 2
-	  starting from selected preset number and ranging to preset number + 3.
-	- 5 = Drum mode: each key in a 2-octave range plays a different preset.
+	- 5 = Random mode using bank 2
+	- 6 = Random mode using bank 3
+	- 7 = Drum mode: each key in a 2-octave range plays a different preset.
 	  The selected 24 presets can be adjusted with the preset number parameter.
 	  The preset number = 1 will select only drum sounds.
 - 3: FM
@@ -282,5 +285,106 @@ modifications:
 | 2 | 99 | fx | Explosion |
 | 2 | 100 | fx | Noise sweep |
 | 2 | 101 | fx | Noise swell |
+| 3 | 1 | bass | Slow FM sub |
+| 3 | 2 | bass | Warm sine bass |
+| 3 | 3 | bass | Woody FM bass |
+| 3 | 4 | bass | Dark square bass |
+| 3 | 5 | bass | Athmo acid |
+| 3 | 6 | bass | Deep raw saw |
+| 3 | 7 | bass | Snare-saw sub |
+| 3 | 8 | bass | FM sub pluck |
+| 3 | 9 | bass | Noisy square bass |
+| 3 | 10 | bass | Dark saw bass |
+| 3 | 11 | bass | Deep filter saw |
+| 3 | 12 | bass | Grainy saw bass |
+| 3 | 13 | bass | Distorted piano bass |
+| 3 | 14 | bass | Fuzz bass |
+| 3 | 15 | bass | Squelch saw bass |
+| 3 | 16 | lead | Doubled guitar |
+| 3 | 17 | lead | Bright octave saw |
+| 3 | 18 | lead | Open saw octave |
+| 3 | 19 | lead | Fifth guitar lead |
+| 3 | 20 | lead | Low power chord stab |
+| 3 | 21 | lead | Guitar fifths |
+| 3 | 22 | lead | Breathy octaves |
+| 3 | 23 | lead | FM reed |
+| 3 | 24 | lead | Guitar FM saw |
+| 3 | 25 | lead | Bend sine lead |
+| 3 | 26 | lead | Fuzz guitar swell |
+| 3 | 27 | lead | Bowed low guitar |
+| 3 | 28 | lead | Fuzzy fifth sweep |
+| 3 | 29 | lead | Dark chirp lead |
+| 3 | 30 | lead | Bright FM guitar |
+| 3 | 31 | lead | Low octave guitar |
+| 3 | 32 | lead | Wah square |
+| 3 | 33 | lead | Low guitar power |
+| 3 | 34 | keys | Low piano guitar |
+| 3 | 35 | keys | Gritty saw keys |
+| 3 | 36 | keys | Octave piano |
+| 3 | 37 | keys | Swelling FM keys |
+| 3 | 38 | keys | Dusty piano saw |
+| 3 | 39 | keys | Sine tine |
+| 3 | 40 | keys | Breathy hollow keys |
+| 3 | 41 | keys | Resonant square keys |
+| 3 | 42 | keys | Square chorus keys |
+| 3 | 43 | keys | Driven FM piano |
+| 3 | 44 | keys | Short piano guitar |
+| 3 | 45 | keys | Vox keys |
+| 3 | 46 | keys | FM guitar harp |
+| 3 | 47 | keys | Gritty piano |
+| 3 | 48 | keys | FM-wave keys |
+| 3 | 49 | keys | FM saw keys |
+| 3 | 50 | keys | FM piano pluck |
+| 3 | 51 | pluck | Octave sine pluck |
+| 3 | 52 | pluck | Whisper pluck |
+| 3 | 53 | pluck | Guitar thump |
+| 3 | 54 | pluck | Low guitar pluck |
+| 3 | 55 | pluck | Dark choir pluck |
+| 3 | 56 | pluck | Bright saw pluck |
+| 3 | 57 | pluck | Muted guitar |
+| 3 | 58 | pluck | Resonant tri pluck |
+| 3 | 59 | pluck | Mellow FM pluck |
+| 3 | 60 | pluck | Vox chirp |
+| 3 | 61 | pluck | Saw click |
+| 3 | 62 | pluck | Driven tri pluck |
+| 3 | 63 | pluck | Low vox pluck |
+| 3 | 64 | pluck | Fifth tri pluck |
+| 3 | 65 | pluck | Click pluck |
+| 3 | 66 | pluck | Fuzz blip |
+| 3 | 67 | pluck | Driven sine pluck |
+| 3 | 68 | pluck | Resonant saw pluck |
+| 3 | 69 | bell | Glassy FM tone |
+| 3 | 70 | bell | Driven vibes |
+| 3 | 71 | bell | Muted FM bell |
+| 3 | 72 | bell | Distorted crystal |
+| 3 | 73 | bell | Dark tubular |
+| 3 | 74 | pad | Slow saw swell |
+| 3 | 75 | pad | FM square pad |
+| 3 | 76 | pad | Resonant saw pad |
+| 3 | 77 | pad | Saw strings |
+| 3 | 78 | pad | Soft saw bloom |
+| 3 | 79 | pad | Vox fourths pad |
+| 3 | 80 | pad | Fifth tri swell |
+| 3 | 81 | pad | Low swell pad |
+| 3 | 82 | pad | Wide saw pad |
+| 3 | 83 | pad | Athmo saw sweep |
+| 3 | 84 | pad | Driven sweep pad |
+| 3 | 85 | pad | Flat square pad |
+| 3 | 86 | pad | Noisy saw drift |
+| 3 | 87 | pad | Soft piano guitar pad |
+| 3 | 88 | pad | Airy tri pad |
+| 3 | 89 | pad | Athmo breath |
+| 3 | 90 | pad | Low saw-square pad |
+| 3 | 91 | pad | Crystal pad |
+| 3 | 92 | pad | Soft guitar swell |
+| 3 | 93 | pad | Guitar fifth pad |
+| 3 | 94 | pad | Guitar FM pad |
+| 3 | 95 | pad | Athmo saw pad |
+| 3 | 96 | organ | Soft sine organ |
+| 3 | 97 | organ | Dirty FM organ |
+| 3 | 98 | organ | Fuzz organ |
+| 3 | 99 | organ | Resonant tri organ |
+| 3 | 100 | organ | Dark FM organ |
+| 3 | 101 | brass | Slow saw brass |
 
 🤖 = AI-generated preset

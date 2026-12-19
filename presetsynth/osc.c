@@ -6,8 +6,9 @@
 #include "synth_random.h"
 #include "stuff_util.h"
 
+#define N_BANKS 3
 #define N_PRESETS_PER_BANK (USER_PARAM__Preset__max + 1)
-#define N_PRESETS (N_PRESETS_PER_BANK * 2)
+#define N_PRESETS (N_PRESETS_PER_BANK * N_BANKS)
 
 static const float synth_sr_ratio = k_samplerate / (float)SYNTH_SAMPLERATE;
 static SynthVoice synth;
@@ -152,7 +153,7 @@ void OSC_PARAM(uint16_t index, uint16_t value)
                 preset_idx = bank_offset + preset;
             break;
         case USER_PARAM__Bank__idx:
-            if (value == 4)
+            if (value == N_BANKS * 2 + 1)
             {
                 drum_mode = 1;
                 drum_mode_preset_window = preset;
@@ -160,9 +161,9 @@ void OSC_PARAM(uint16_t index, uint16_t value)
             else
             {
                 drum_mode = 0;
-                if (value >= 2)
+                if (value >= N_BANKS)
                 {
-                    value -= 2;
+                    value -= N_BANKS;
                     bank_offset = value * N_PRESETS_PER_BANK;
                     random_preset = bank_offset + preset;
                 }
