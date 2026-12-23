@@ -153,7 +153,7 @@ void OSC_PARAM(uint16_t index, uint16_t value)
                 preset_idx = bank_offset + preset;
             break;
         case USER_PARAM__Bank__idx:
-            if (value == N_BANKS * 2 + 1)
+            if (value == N_BANKS * 2)
             {
                 drum_mode = 1;
                 drum_mode_preset_window = preset;
