@@ -30,7 +30,7 @@
             [
                 "Modifiers",
                 0,
-                3,
+                2,
                 ""
             ],
             [
@@ -40,7 +40,7 @@
 				""
             ],
             [
-				"Shape Mod Sign",
+				"ShapeModSign",
 				0,
 				1,
 				""

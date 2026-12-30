@@ -42,42 +42,43 @@ modifications:
 #### User parameters
 - 1: Preset number
 - 2: Bank number
-	- 1 = Bank 1
-	- 2 = Bank 2
-	- 3 = Bank 3
-	- 4 = Random mode: on each note on, picks a random preset from bank 1
-	  starting from selected preset number and ranging to preset number + 3.
-	- 5 = Random mode using bank 2
-	- 6 = Random mode using bank 3
-	- 7 = Drum mode: each key in a 2-octave range plays a different preset.
-	  The selected 24 presets can be adjusted with the preset number parameter.
-	  The preset number = 1 will select only drum sounds.
+    - 1 = Bank 1
+    - 2 = Bank 2
+    - 3 = Bank 3
+    - 4 = Random mode: on each note on, picks a random preset from bank 1
+      starting from selected preset number and ranging to preset number + 3.
+    - 5 = Random mode using bank 2
+    - 6 = Random mode using bank 3
+    - 7 = Drum mode: each key in a 2-octave range plays a different preset.
+      The selected 24 presets can be adjusted with the preset number parameter.
+      The preset number = 1 will select only drum sounds.
 - 3: FM
-	- 0 = osc routing not touched
-	- 1-100 = rounds the osc1 tuning to closest semitone, enables
-	  osc2 to osc1 FM modulation and the parameter amount controls osc2
-	  mix.
+    - 0 = osc routing not touched
+    - 1-100 = rounds the osc1 tuning to closest semitone, enables
+      osc2 to osc1 FM modulation and the parameter amount controls osc2
+      mix.
 - 4: Modifiers:
-	- 1 = No modifiers
-	- 2 = Amp sustain level is set to 1
-	- 3 = Amp attack time is set to 0
-	- 4 = Effects from both 2 & 3
+    - 1 = No modifiers
+    - 2 = Amp sustain level is set to 1
+    - 3 = Amp envelope is not applied; filter envelope is not released
+          (Can be used to make the synth engine to act like an extra
+          oscillator instead of a separate layered voice.)
 - 5: Waveform. Sets waveform for both oscillators
-	- 1 = Default from preset
-	- 2 = Sine
-	- 3 = Triangle
-	- 4 = Sawtooth
-	- 5 = Square
-	- 6 = Kick drum
-	- 7 = Guitar
-	- 8 = Piano
-	- 9 = Snare
-	- 10 = Vocal
-	- 11 = Athmo
-	- 12 = FM
+    - 1 = Default from preset
+    - 2 = Sine
+    - 3 = Triangle
+    - 4 = Sawtooth
+    - 5 = Square
+    - 6 = Kick drum
+    - 7 = Guitar
+    - 8 = Piano
+    - 9 = Snare
+    - 10 = Vocal
+    - 11 = Athmo
+    - 12 = FM
 - 6: ShapeModSign:
-	- 1 = Shape opens the filter
-	- 2 = Shape closes the filter
+    - 1 = Shape opens the filter
+    - 2 = Shape closes the filter
 
 ### Presets
 

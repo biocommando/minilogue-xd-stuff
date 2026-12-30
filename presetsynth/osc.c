@@ -17,9 +17,9 @@ static uint16_t prev_pitch;
 static uint8_t do_trigger;
 static float extra_filter_mod, gain, fm;
 static int8_t extra_filter_mod_sign;
-#define NO_ATTACK 2
+#define NO_ENVELOPE 2
 #define ALWAYS_SUSTAIN 1
-static uint8_t amp_eg_mode, alt_waves, loop_env_select;
+static uint8_t amp_eg_mode, alt_waves;
 static uint8_t drum_mode, drum_mode_preset_window;
 
 void OSC_INIT(uint32_t platform, uint32_t api)
@@ -50,8 +50,12 @@ void OSC_CYCLE(const user_osc_param_t *const params, int32_t *yn, const uint32_t
     {    
         SynthParams sp;
         get_preset(&sp, preset_idx);
-        if (amp_eg_mode & NO_ATTACK)
+        if (amp_eg_mode & NO_ENVELOPE)
+        {
             sp.amp_attack = 0;
+            sp.amp_decay = 0;
+            sp.amp_sustain = 1;
+        }
         if (amp_eg_mode & ALWAYS_SUSTAIN)
             sp.amp_sustain = 1;
         if (alt_waves)
@@ -78,16 +82,6 @@ void OSC_CYCLE(const user_osc_param_t *const params, int32_t *yn, const uint32_t
             sp.osc2_mix = fm;
         }
         SynthVoice_set_params(&synth, &sp);
-        if (loop_env_select)
-        {
-            AdsrEnvelope_setCycleOnOff(&synth.amp_envelope, 1);
-            AdsrEnvelope_setCycleOnOff(&synth.filter_envelope, loop_env_select == 2);
-        }
-        else
-        {
-            AdsrEnvelope_setCycleOnOff(&synth.amp_envelope, 0);
-            AdsrEnvelope_setCycleOnOff(&synth.filter_envelope, 0);
-        }
         preset_idx0 = preset_idx;
     }
     if (do_trigger)
@@ -134,7 +128,8 @@ void OSC_NOTEON(const user_osc_param_t *const params)
 void OSC_NOTEOFF(const user_osc_param_t *const params)
 {
     (void) params;
-    SynthVoice_release(&synth);
+    if (!(amp_eg_mode & NO_ENVELOPE))
+        SynthVoice_release(&synth);
 }
 
 
@@ -187,7 +182,7 @@ void OSC_PARAM(uint16_t index, uint16_t value)
             alt_waves = value;
             preset_idx0 = -1;
             break;
-        case USER_PARAM__Shape_Mod_Sign__idx:
+        case USER_PARAM__ShapeModSign__idx:
             extra_filter_mod_sign = 1 - 2 * value;
             break;
         case k_user_osc_param_shape:
